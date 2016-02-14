@@ -25,7 +25,7 @@ _Note: This project is NOT affiliated with OpenFPGA INC_.
 </tr>
 
 <tr>
-  <td>Cypress PSoC 5</td>
+  <td>Cypress PSoC 5(LP)</td>
   <td>Not yet started</td> 
   <td></td>
 </tr>
@@ -34,4 +34,8 @@ _Note: This project is NOT affiliated with OpenFPGA INC_.
 
 # Other open FPGA toolchain projects
 
-TODO: List other projects here to avoid duplicating work (IceStorm etc)
+TODO: List other projects here to avoid duplicating work
+
+* [Yosys](http://www.clifford.at/yosys/) - Open Verilog synthesis for a number of FPGAs
+* [arachne-pnr](https://github.com/cseed/arachne-pnr) - Place-and-route for iCE40 FPGAs
+* [IceStorm](https://github.com/cliffordwolf/icestorm) - Bitstream manipulation tools for iCE40 FPGAs
