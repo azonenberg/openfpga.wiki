@@ -8,7 +8,7 @@ Device/Vendor | Status | Note
 ---|---|---
 Xilinx CoolRunner-II | Most of bitstream mapping done, partial place-and-route, no HDL integration | TODO: merge code from azonenberg's internal SVN
 Silego Greenpak4 | Initial progress on C++ object model | Bitstream is publicly documented
-Cypress PSoC 5(LP) | Not yet started | All UDB (PLD) registers are documented publicly
+Cypress PSoC 5(LP)/PSoC 4/PSoC 3 | Not yet started | All UDB (2x PLD + ALU + FIFO) registers are documented publicly
 
 # Other open FPGA toolchain projects
 
