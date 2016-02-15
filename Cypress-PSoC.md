@@ -2,9 +2,9 @@
 
 The architecture is shared between the three device families that currently use it.
 
-* [PSoC 5LP](http://www.cypress.com/file/123561/download)
-* [PSoC 4](http://www.cypress.com/file/126171/download)
-* [PSoC 3](http://www.cypress.com/file/124706/download)
+* [PSoC 5LP](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-architecture-trm)
+* [PSoC 4](http://www.cypress.com/documentation/technical-reference-manuals/psoc-4100-and-4200-family-psoc-4-architecture-technical)
+* [PSoC 3](http://www.cypress.com/documentation/technical-reference-manuals/psoc-3-architecture-trm)
 
 Quoth the 5LP Architecture TRM, §21.1:
 
@@ -16,9 +16,9 @@ Quoth the 5LP Architecture TRM, §21.1:
 
 The UDBs and the DSI (PLD fabric) are configured by using the ARM core to load memory-mapped registers. The only available documentation for this is in the Registers TRM for each family of PSoC.
 
-* [PSoC 5LP](http://www.cypress.com/file/136211/download)
-* [PSoC 4](http://www.cypress.com/file/122336/download)
-* [PSoC 3](http://www.cypress.com/file/136206/download)
+* [PSoC 5LP](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual)
+* [PSoC 4](http://www.cypress.com/documentation/technical-reference-manuals/psoc-41004200-family-psoc-4-registers-trm-technical)
+* [PSoC 3](http://www.cypress.com/documentation/technical-reference-manuals/psoc-3-registers-trm)
 
 # Development Kits
 
