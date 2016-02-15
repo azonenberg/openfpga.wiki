@@ -14,6 +14,12 @@ Quoth the 5LP Architecture TRM, §21.1:
 >   * Control and status modules
 >   * Clock and reset modules
 
+The UDBs and the DSI (PLD fabric) are configured by using the ARM core to load memory-mapped registers. The only available documentation for this is in the Registers TRM for each family of PSoC.
+
+* [PSoC 5LP](http://www.cypress.com/file/136211/download)
+* [PSoC 4](http://www.cypress.com/file/122336/download)
+* [PSoC 3](http://www.cypress.com/file/136206/download)
+
 # Development Kits
 
 While these links point to the Cypress website, they are often available through other distributors like DigiKey and Mouser.
