@@ -49,7 +49,7 @@ Patent | Description
 
 # Development Kits
 
-While these links point to the Cypress website, they are often available through other distributors like DigiKey and Mouser.
+While these links in the tables below point to the Cypress website, they are often available through other distributors like [DigiKey](https://www.digikey.com/en/product-highlight/c/cypress/psoc-family) and [Mouser](http://www.mouser.com/cypress-psoc/).
 
 The best value board for developing an open toolchain is currently the [CY8CKIT-059][CY8CKIT-059] at $10, due to the fact you get two separate PSoC 5LP chips in a single kit that normally cost ~$12 each.
 
