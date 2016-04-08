@@ -20,6 +20,33 @@ The UDBs and the DSI (PLD fabric) are configured by using the ARM core to load m
 * [PSoC 4](http://www.cypress.com/documentation/technical-reference-manuals/psoc-41004200-family-psoc-4-registers-trm-technical)
 * [PSoC 3](http://www.cypress.com/documentation/technical-reference-manuals/psoc-3-registers-trm)
 
+## Related Patents
+
+Patent | Description
+---|---
+[US20080258760](https://www.google.com/patents/US20080258760) | System level interconnect with programmable switching
+[US20080263319](https://www.google.com/patents/US20080263319) | Universal digital block with integrated arithmetic logic unit
+[US20080263334](https://www.google.com/patents/US20080263334) | Dynamically configurable and re-configurable data path
+[US5502403](https://www.google.com/patents/US5502403) | High speed configuration independent programmable macrocell
+[US5799176](https://www.google.com/patents/US5799176) | Method and apparatus for providing clock signals to macrocells of logic devices
+[US5966027](https://www.google.com/patents/US5966027) | Symmetric logic block input/output scheme
+[US6134181](https://www.google.com/patents/US6134181) | Configurable memory block
+[US6140853](https://www.google.com/patents/US6140853) | Digital phase detector and charge pump system reset and balanced current source matching
+[US6275117](https://www.google.com/patents/US6275117) | Circuit and method for controlling an output of a ring oscillator
+[US6338109](https://www.google.com/patents/US6338109) | Microcontroller development system and applications thereof for development of a universal serial bus microcontroller
+[US6526470](https://www.google.com/patents/US6526470) | Fifo bus-sizing, bus-matching datapath architecture
+[US6711226](https://www.google.com/patents/US6711226) | Linearized digital phase-locked loop
+[US6864710](https://www.google.com/patents/US6864710) | Programmable logic device
+[US6971004](https://www.google.com/patents/US6971004) | System and method of dynamically reconfiguring a programmable integrated circuit
+[US7068205](https://www.google.com/patents/US7068205) | Circuit, method, and apparatus for continuously variable analog to digital conversion
+[US8026739](https://www.google.com/patents/US8026739) | System level interconnect with programmable switching
+[US8476928](https://www.google.com/patents/US8476928) | System level interconnect with programmable switching
+[US8601254](https://www.google.com/patents/US8601254) | Configurable reset pin for input/output port
+[US8639850](https://www.google.com/patents/US8639850) | Addressing scheme to allow flexible mapping of functions in a programmable logic array
+[US8736303](https://www.google.com/patents/US8736303) | PSOC architecture
+[WO2008131136A1](https://www.google.com/patents/WO2008131136A1) | Universal digital block interconnection and channel routing
+
+
 # Development Kits
 
 While these links point to the Cypress website, they are often available through other distributors like DigiKey and Mouser.
