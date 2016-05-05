@@ -20,6 +20,12 @@ The UDBs and the DSI (PLD fabric) are configured by using the ARM core to load m
 * [PSoC 4 Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-41004200-family-psoc-4-registers-trm-technical)
 * [PSoC 3 Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-3-registers-trm)
 
+Some PSoC Creator user guides describe the lower-level operation of the UDBs and datapaths:
+
+* [Component Author Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-component-author-guide)
+* [Universal Digital Block Editor Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-universal-digital-block-udb-editor-guide)
+* [Datapath Configuration Tool User Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-datapath-configuration-tool-user-guide)
+
 ## Related Patents
 
 Patent | Description
