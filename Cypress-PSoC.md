@@ -43,8 +43,10 @@ Patent | Description
 [US6526470](https://www.google.com/patents/US6526470) | Fifo bus-sizing, bus-matching datapath architecture
 [US6711226](https://www.google.com/patents/US6711226) | Linearized digital phase-locked loop
 [US6864710](https://www.google.com/patents/US6864710) | Programmable logic device
+[US6910126](https://www.google.com/patents/US6910126) | Programming methodology and architecture for a programmable analog system
 [US6971004](https://www.google.com/patents/US6971004) | System and method of dynamically reconfiguring a programmable integrated circuit
 [US7068205](https://www.google.com/patents/US7068205) | Circuit, method, and apparatus for continuously variable analog to digital conversion
+[US7221187](https://www.google.com/patents/US7221187) | Programmable microcontroller architecture (mixed analog/digital)
 [US8026739](https://www.google.com/patents/US8026739) | System level interconnect with programmable switching
 [US8476928](https://www.google.com/patents/US8476928) | System level interconnect with programmable switching
 [US8601254](https://www.google.com/patents/US8601254) | Configurable reset pin for input/output port
