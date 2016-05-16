@@ -19,3 +19,4 @@ Project | Description
 [Yosys](http://www.clifford.at/yosys/) | Open Verilog synthesis for a number of FPGAs
 [arachne-pnr](https://github.com/cseed/arachne-pnr) | Place-and-route for iCE40 FPGAs
 [IceStorm](http://www.clifford.at/icestorm/) | Bitstream manipulation tools for iCE40 FPGAs
+[fpgatools](https://github.com/Wolfgang-Spraul/fpgatools) | FPGA toolchain for xc6slx9
