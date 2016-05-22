@@ -1,6 +1,6 @@
 ##UDB Register mapping
 
-http://www.cypress.com/file/123561/download#page=222&zoom=auto,-336,424
+[Figure 22-5. UDB Register Mapping](http://www.cypress.com/file/123561/download#page=222&zoom=auto,-336,424) Hierarchy
 
 ###Configuration Registers
 
