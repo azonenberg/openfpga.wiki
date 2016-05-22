@@ -18,6 +18,13 @@ B[0..3]_* refers to the UDB bank. Only bank 0 and 1 are used.
 
 #####UDB Channel Interface Configuration
 
+UDB Channel HS Tile Configuration
+
+    B[0..3]_P[0..7]_ROUTE_HS[0..23]
+    DSI[0..15]_HS[0..23]
+
+There are 24 UDBs in a PSoC 5LP, so presumably the `*_HS[0..23]` offsets refer to each of the individual UDBs.
+
 ####UDB Bank Array
 
 ####DSI Interface Configuration
