@@ -24,6 +24,13 @@ UDBs are organized in pairs and mapped to 128 bytes each. The _HC[0..127] offset
 
 A UDB pair also has 128*2=256 bytes of "UDB Pair Routing" for that UDB pair immediately after that UDB pair.
 
+    _HV_L[0..15]
+    _HV_R[0..15]
+
+The Left and Right HV Tiles may refer to the left and right PLDs of a given UDB. The UDBs have 16-bit width and the low bytes must refer to PLD0 and the high bytes to PLD1 etc.
+
+[Figure 21-48. UDB Configuration Address Space](http://www.cypress.com/file/123561/download#page=214&zoom=auto,-336,515)
+
 #####UDB Channel Interface Configuration
 
 UDB Channel HS Tile Configuration
