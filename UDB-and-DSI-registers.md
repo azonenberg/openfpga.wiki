@@ -16,6 +16,14 @@ B[0..3]_* refers to the UDB bank. Only bank 0 and 1 are used.
 
 #####UDB Pair Configuration
 
+UDBs are organized in pairs and mapped to 128 bytes each. The _HC[0..127] offsets most likely map to the bytes within a UDB.
+
+    _HC[0..127]
+
+[PSoC 5LP Architecture TRM: Figure 21-47.  UDB Pair Configuration Address Map](http://www.cypress.com/file/123561/download#page=214&zoom=auto,-390,722)
+
+A UDB pair also has 128*2=256 bytes of "UDB Pair Routing" for that UDB pair immediately after that UDB pair.
+
 #####UDB Channel Interface Configuration
 
 UDB Channel HS Tile Configuration
