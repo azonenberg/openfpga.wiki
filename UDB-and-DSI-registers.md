@@ -6,6 +6,14 @@ http://www.cypress.com/file/123561/download#page=222&zoom=auto,-336,424
 
 ####UDB Bank Array
 
+    2016-05-16 06:14 <cyrozap> In the first diagram, that 6400h address in Page 0 refers to address 0x40006400 and 0000h in Page 1 refers to address 0x40010000.
+    2016-05-16 06:17 <cyrozap> There's 16 UDBs in bank 0 and 8 UDBs in bank 1, which adds 24 UDBs in the PSoC 5LP.
+    2016-05-16 06:50 <pointfree> There are a lot of registers in the Registers TRM that start with B[0..3]_
+    2016-05-16 06:51 <pointfree> I can mostly figure out their suffixes but I'm not sure what B[0..3] means. Are there 4 banks of something?
+    2016-05-16 06:52 <cyrozap> pointfree: Yes, 4 banks of UDBs max. Only B0 and B1 are used.
+
+B[0..3]_* refers to the UDB bank. Only bank 0 and 1 are used.
+
 #####UDB Pair Configuration
 
 #####UDB Channel Interface Configuration
