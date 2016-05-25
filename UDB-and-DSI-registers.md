@@ -22,6 +22,8 @@ UDBs are organized in pairs and mapped to 128 bytes each. The _HC[0..127] offset
 
     _HC[0..127]
 
+[[images/UDB-Pair-Configuration-Address-Map.png|alt=UDB Pair Configuration Address Map|height=200em]]
+
 [PSoC 5LP Architecture TRM: Figure 21-47.  UDB Pair Configuration Address Map](http://www.cypress.com/file/123561/download#page=214&zoom=auto,-390,722)
 
 A UDB pair also has 128*2=256 bytes of "UDB Pair Routing" for that UDB pair immediately after that UDB pair.
