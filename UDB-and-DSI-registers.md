@@ -1,6 +1,6 @@
 ##UDB Register mapping
 
-[[images/UDB-Register-Mapping.png|alt=UDB Register Mapping]]
+[[images/UDB-Register-Mapping.svg|alt=UDB Register Mapping]]
 
 [Figure 22-5. UDB Register Mapping](http://www.cypress.com/file/123561/download#page=222&zoom=auto,-336,424) Hierarchy
 
