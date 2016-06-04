@@ -1,6 +1,6 @@
 ##UDB Register mapping
 
-[[images/UDB-Register-Mapping.svg|alt=UDB Register Mapping]]
+[![UDB Register Mapping](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)
 
 [Figure 22-5. UDB Register Mapping](http://www.cypress.com/file/123561/download#page=222&zoom=auto,-336,424) Hierarchy
 
