@@ -22,7 +22,7 @@ UDBs are organized in pairs and mapped to 128 bytes each. The `_HC[0..127]` offs
 
     _HC[0..127]
 
-[[images/UDB-Pair-Configuration-Address-Map.png|alt=UDB Pair Configuration Address Map|height=200em]]
+[![UDB Pair Configuration Address Map](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Pair-Configuration-Address-Map.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Pair-Configuration-Address-Map.svg)
 
 Source: [PSoC 5LP Architecture TRM: Figure 21-47. UDB Pair Configuration Address Map](http://www.cypress.com/file/123561/download#page=214&zoom=auto,-390,722)
 
