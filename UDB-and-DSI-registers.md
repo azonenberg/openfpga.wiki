@@ -14,7 +14,19 @@ Source: [PSoC 5LP Architecture TRM: Figure 22-5. UDB Register Mapping](http://ww
     2016-05-16 06:51 <pointfree> I can mostly figure out their suffixes but I'm not sure what B[0..3] means. Are there 4 banks of something?
     2016-05-16 06:52 <cyrozap> pointfree: Yes, 4 banks of UDBs max. Only B0 and B1 are used.
 
-`B[0..3]_*` refers to the UDB bank. Only bank 0 and 1 are used.
+UDBs are organized in the following manner:
+
+    B[0..3]_P[0..7]_U[0..1]_*
+
+...and (these UDB pairs) are addressed like so:
+
+    ((0x40010000 + [0..3 * 0x1000]) + [0..7 * 0x200])
+
+`B[0..3]_` refers to the UDB bank. Only bank 0 and 1 are used.
+
+`P[0..7]_` refers to the UDB pair. Bank 0 goes from pair 0 through pair 7. Bank 1 only goes from pair 2 to pair 5. These add up to the `2*4+2*8=24` total UDBs in the PSoC 5LP.
+
+`U[0..1]_` naturally, each UDB pair contains 2 UDBs.
 
 ##### UDB Pair Configuration
 
