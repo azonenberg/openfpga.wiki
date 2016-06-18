@@ -59,17 +59,3 @@ UDB Channel HS Tile Configuration
     DSI[0..15]_HS[0..23]
 
 There are 24 UDBs in a PSoC 5LP, so presumably the `*_HS[0..23]` offsets refer to each of the individual UDBs.
-
-#### DSI Interface Configuration
-
-#### Bank Control
-
-### Working Registers
-
-#### 8-Bit Working
-
-#### 16-Bit Working
-
-##### Concatenated
-
-##### Default Access
