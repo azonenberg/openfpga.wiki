@@ -2,7 +2,7 @@
 * [[Cypress PSoC]]
   * PSoC 5LP
     * [[UDB Registers]]
-      * [[Single UDB Register Map]]
+      * [[PLD Configuration]]
       * [[Datapath Configuration]]
       * [[UDB Routing Configuration]]
     * [[DSI Registers]]
