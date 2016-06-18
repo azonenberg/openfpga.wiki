@@ -1,4 +1,4 @@
-## UDB Register mapping
+## UDB Register Mapping
 
 [![UDB Register Mapping](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)
 
@@ -10,9 +10,7 @@ Source: [PSoC 5LP Architecture TRM: Figure 22-6. UDB Array Base Addresses](http:
 
 Page 0 address 6400h refers to memory address 0x40006400 and Page 1 address 0000h refers to memory address 0x40010000.
 
-### Configuration Registers
-
-#### UDB Bank Array
+## UDB Bank Array
 
 UDBs are organized in the following manner:
 
@@ -30,7 +28,7 @@ UDBs are organized in the following manner:
 
 Bank 0 has 8 UDB pairs (numbered 0 through 7), but bank 1 only has 4 pairs (numbered 2 through 5). Since each pair contains 2 UDBs, this adds up to the maximum number of 24 UDBs in the PSoC 5LP.
 
-##### UDB Pair Configuration
+### UDB Pair Configuration
 
 UDBs are organized in pairs and mapped to 128 bytes each. The `_HC[0..127]` offsets most likely map to the bytes within a UDB.
 
