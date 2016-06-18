@@ -38,3 +38,5 @@ The OR term registers (0x30 through 0x37) are named in the style `PLDX_ORY_PT`, 
 ### Macrocell Configuration
 
 The macrocell registers (0x38 through 0x3F) are named in the style `PLDX_MC_Y`, where `X` identifies the PLD in the UDB (`[0..1]`) and `Y` refers to the variable the register configures.
+
+For more information, see [[Macrocell Configuration]].
