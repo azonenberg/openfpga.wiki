@@ -4,4 +4,6 @@
     * [[UDB Registers]]
       * [[Single UDB Register Map]]
         * [[Macrocell Configuration]]
+      * [[Datapath Configuration]]
+      * [[UDB Routing Configuration]]
     * [[DSI Registers]]
