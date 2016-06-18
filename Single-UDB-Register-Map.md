@@ -26,3 +26,15 @@ Source: [PSoC 5LP Architecture TRM: Figure 21-2. PLD 12C4 Structure](http://www.
 |    0x3C | PLD0_MC_SET_RESET | PLD1_MC_SET_RESET | PLD0_MC_BYPASS | PLD1_MC_BYPASS |
 
 These register addresses are from the [PSoC 5LP Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual).
+
+### Input Term Configuration
+
+The input term registers (0x00 through 0x2F) are named in the style `PLDX_ITYZ`, where `X` identifies the PLD in the UDB (`[0..1]`), `Y` is the input term number (`[0..11]`), and `Z` is either `T` for the True input term or `C` for the Complement input term. Each register is 8 bits wide and the bit number corresponds to the product term number (there are 8 product terms per PLD).
+
+### OR Term Configuration
+
+The OR term registers (0x30 through 0x37) are named in the style `PLDX_ORY_PT`, where `X` identifies the PLD in the UDB (`[0..1]`) and `Y` is the OR term number (`[0..3]`). Each register is 8 bits wide and the bit number corresponds to the product term number (there are 8 product terms per PLD).
+
+### Macrocell Configuration
+
+The macrocell registers (0x38 through 0x3F) are named in the style `PLDX_MC_Y`, where `X` identifies the PLD in the UDB (`[0..1]`) and `Y` refers to the variable the register configures.
