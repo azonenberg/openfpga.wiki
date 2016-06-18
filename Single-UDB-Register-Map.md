@@ -39,4 +39,17 @@ The OR term registers (0x30 through 0x37) are named in the style `PLDX_ORY_PT`, 
 
 The macrocell registers (0x38 through 0x3F) are named in the style `PLDX_MC_Y`, where `X` identifies the PLD in the UDB (`[0..1]`) and `Y` refers to the variable the register configures.
 
-For more information, see [[Macrocell Configuration]].
+#### Macrocell Architecture
+
+[![Macrocell Architecture](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/Macrocell-Architecture.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/Macrocell-Architecture.svg)
+
+Source: [PSoC 5LP Architecture TRM: Figure 21-3. Macrocell Architecture](http://www.cypress.com/file/123561/download#page=178)
+
+#### Register Map
+
+The following information comes from the [Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual).
+
+* `COEN` and `CONST` are controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_CEN_CONST` registers.
+* `XORFB[1:0]` is controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_XORFB` registers.
+* `RSEL` and `SSEL` are controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_SET_RESET` registers.
+* `BYP` is controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_BYPASS` registers.
