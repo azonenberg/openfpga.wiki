@@ -20,11 +20,16 @@ The UDBs and the DSI (PLD fabric) are configured by using the ARM core to load m
 * [PSoC 4 Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-41004200-family-psoc-4-registers-trm-technical)
 * [PSoC 3 Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-3-registers-trm)
 
-Some PSoC Creator user guides describe the lower-level operation of the UDBs and datapaths:
+Some PSoC Creator app notes and user guides describe the lower-level operation of the UDBs:
 
-* [Component Author Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-component-author-guide)
-* [Universal Digital Block Editor Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-universal-digital-block-udb-editor-guide)
-* [Datapath Configuration Tool User Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-datapath-configuration-tool-user-guide)
+* Application Notes
+  * [Digital Design Best Practices](http://www.cypress.com/documentation/application-notes/an81623-psoc-3-psoc-4-and-psoc-5lp-digital-design-best-practices)
+  * [Implementing Programmable Logic Designs with Verilog](http://www.cypress.com/documentation/application-notes/an82250-psoc-3-psoc-4-and-psoc-5lp-implementing-programmable-logic)
+  * [Designing PSoC Creator™ Components with UDB Datapaths](http://www.cypress.com/documentation/application-notes/an82156-psoc-3-psoc-4-and-psoc-5lp-designing-psoc-creator-components)
+* User Guides
+  * [Component Author Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-component-author-guide)
+  * [Universal Digital Block Editor Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-universal-digital-block-udb-editor-guide)
+  * [Datapath Configuration Tool User Guide](http://www.cypress.com/documentation/component-datasheets/psoc-creator-datapath-configuration-tool-user-guide)
 
 ## Related Patents
 
