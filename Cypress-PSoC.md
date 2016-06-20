@@ -14,7 +14,7 @@ Quoth the 5LP Architecture TRM, §21.1:
 >   * Control and status modules
 >   * Clock and reset modules
 
-The UDBs and the DSI (PLD fabric) are configured by using the ARM core to load memory-mapped registers. The only available documentation for this is in the Registers TRM for each family of PSoC.
+The UDBs (Universal Digital Blocks, see [[UDB Registers]]), their routing infrastructure, and the DSI (Digital System Interconnect, see [[DSI Registers]]) are configured by using the ARM core to load memory-mapped registers. The documentation for these registers is in the Architecture TRM (linked above) and the Registers TRM for each family of PSoC.
 
 * [PSoC 5LP Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual)
 * [PSoC 4 Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-41004200-family-psoc-4-registers-trm-technical)
