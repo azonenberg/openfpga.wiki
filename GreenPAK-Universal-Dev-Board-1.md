@@ -14,6 +14,14 @@ Overall URB payload format:
 
 ## Packets
 
+### WRITE `213f`
+
+This packet turns the STATUS LED on and off.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | STATUS LED enabled |
+
 ### WRITE `0439`
 
 This packet configures the I/O buffers, LEDs, and the expansion connector. 
