@@ -6,8 +6,8 @@ _Note: This project is NOT affiliated with OpenFPGA INC_.
 
 Device/Vendor | Status | Note
 ---|---|---
-Xilinx CoolRunner-II | Most of bitstream mapping done, partial place-and-route, no HDL integration | TODO: merge code from azonenberg's internal SVN
-Silego Greenpak4 | Can go from HDL to bitstream for most digital functions, no mixed signal yet | Bitstream is publicly documented
+Xilinx CoolRunner-II | Most of bitstream mapping for XC2C32A done, partial place-and-route, no HDL integration | TODO: merge code from azonenberg's internal SVN
+[[Silego Greenpak 4/5|Silego GreenPak]] | Can go from HDL to bitstream for most digital functions and some analog of SLG46620V | Bitstream is publicly documented
 [[Cypress PSoC 5(LP)/4/3|Cypress PSoC]] | Not yet started | Other than the UDB routing fabric and the DSI, everything is publicly documented.
 
 # Other open FPGA toolchain projects
