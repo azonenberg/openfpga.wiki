@@ -10,7 +10,7 @@ Overall URB payload format:
 |--------|--------|---------|
 | `00`   | `01`   | HID report number, always `01` |
 | `01`   | `02`   | Packet type |
-| `03`   | `01`   | Padding, always `00` |
+| `03`   | `01`   | Padding, always zero |
 
 ## Packets
 
@@ -38,6 +38,13 @@ This packet configures the I/O buffers, LEDs, and the expansion connector. Forma
 | `22`   | `02`   | TP18 output configuration |
 | `24`   | `02`   | TP19 output configuration |
 | `26`   | `02`   | TP20 output configuration |
+| `28`   | `07`   | Padding? Always zero |
+| `2f`   | `03`   | EC bit mask |
+| `32`   | `01`   | TP3..TP6 LED configuration |
+| `33`   | `01`   | TP7..TP10 LED configuration |
+| `34`   | `01`   | TP12..TP15 LED configuration |
+| `35`   | `02`   | TP16..TP20 LED configuration |
+| `37`   | `01`   | "POWER" LED status? Always `01` |
 
 TPx output configuration:
 
@@ -54,3 +61,31 @@ TPx output configuration:
 | `0a03` | Logic generator, open-drain, drives HI |
 | `0803` | Logic generator, open-drain, drives LO |
 | `0e03` | Logic generator, open-drain, pull-up/down |
+
+TP3..TP6, TP7..TP10 and TP12..TP15 LED configuration (a bit mask):
+
+| Value | Meaning |
+|-------|---------|
+| `01`  | TP(n+0) LED enabled |
+| `02`  | TP(n+1) LED enabled |
+| `04`  | TP(n+2) LED enabled |
+| `08`  | TP(n+3) LED enabled |
+| `10`  | TP(n+0) LED inverted |
+| `20`  | TP(n+1) LED inverted |
+| `40`  | TP(n+2) LED inverted |
+| `80`  | TP(n+3) LED inverted |
+
+TP16..TP20 LED configuration (a bit mask):
+
+| Value | Meaning |
+|-------|---------|
+| `0100` | TP(n+0) LED enabled |
+| `0200` | TP(n+1) LED enabled |
+| `0400` | TP(n+2) LED enabled |
+| `0800` | TP(n+3) LED enabled |
+| `1000` | TP(n+4) LED enabled |
+| `0001` | TP(n+0) LED inverted |
+| `0002` | TP(n+1) LED inverted |
+| `0004` | TP(n+2) LED inverted |
+| `0008` | TP(n+3) LED inverted |
+| `0010` | TP(n+4) LED inverted |
