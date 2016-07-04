@@ -1,0 +1,56 @@
+This page describes the USB protocol used by the GreenPAK Universal Dev Board 1, as shipped in the [GreenPAK 4 Development Kit](http://www.silego.com/buy/index.php?main_page=product_info&products_id=388) and probably others as well. Protocol RE is done by @whitequark with board revision v1.3.1 and firmware v2.4.
+
+## Protocol
+
+The protocol is based on USBHID. It uses interrupt URBs, always with a 63 byte payload. All numbers below are in hexadecimal.
+
+Overall URB payload format:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `00`   | `01`   | HID report number, always `01` |
+| `01`   | `02`   | Packet type |
+| `03`   | `01`   | Padding, always `00` |
+
+## Packets
+
+### WRITE `0439`
+
+This packet configures the I/O buffers, LEDs, and the expansion connector. Format:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `02`   | TP2 output configuration |
+| `06`   | `02`   | TP3 output configuration |
+| `08`   | `02`   | TP4 output configuration |
+| `0a`   | `02`   | TP5 output configuration |
+| `0c`   | `02`   | TP6 output configuration |
+| `0e`   | `02`   | TP7 output configuration |
+| `10`   | `02`   | TP8 output configuration |
+| `12`   | `02`   | TP9 output configuration |
+| `14`   | `02`   | TP10 output configuration |
+| `16`   | `02`   | TP12 output configuration |
+| `18`   | `02`   | TP13 output configuration |
+| `1a`   | `02`   | TP14 output configuration |
+| `1c`   | `02`   | TP15 output configuration |
+| `1e`   | `02`   | TP16 output configuration |
+| `20`   | `02`   | TP17 output configuration |
+| `22`   | `02`   | TP18 output configuration |
+| `24`   | `02`   | TP19 output configuration |
+| `26`   | `02`   | TP20 output configuration |
+
+TPx output configuration:
+
+| Value  | Meaning |
+|--------|---------|
+| `0200` | N/C |
+| `0c01` | VDD |
+| `0c00` | GND |
+| `0e01` | Pull-up |
+| `0e00` | Pull-down |
+| `0c03` | Logic generator, push-pull |
+| `0403` | Logic generator, open-drain + pull-up |
+| `0603` | Logic generator, open-drain + pull-down |
+| `0a03` | Logic generator, open-drain, drives HI |
+| `0803` | Logic generator, open-drain, drives LO |
+| `0e03` | Logic generator, open-drain, pull-up/down |
