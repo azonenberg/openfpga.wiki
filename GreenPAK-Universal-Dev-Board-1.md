@@ -16,7 +16,9 @@ Overall URB payload format:
 
 ### WRITE `0439`
 
-This packet configures the I/O buffers, LEDs, and the expansion connector. Format:
+This packet configures the I/O buffers, LEDs, and the expansion connector. 
+
+Format (everything not specified here was always observed as zeroed):
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
@@ -38,8 +40,7 @@ This packet configures the I/O buffers, LEDs, and the expansion connector. Forma
 | `22`   | `02`   | TP18 output configuration |
 | `24`   | `02`   | TP19 output configuration |
 | `26`   | `02`   | TP20 output configuration |
-| `28`   | `07`   | Padding? Always zero |
-| `2f`   | `03`   | EC bit mask |
+| `2f`   | `03`   | Expansion connector configuration |
 | `32`   | `01`   | TP3..TP6 LED configuration |
 | `33`   | `01`   | TP7..TP10 LED configuration |
 | `34`   | `01`   | TP12..TP15 LED configuration |
@@ -89,3 +90,27 @@ TP16..TP20 LED configuration (a bit mask):
 | `0004` | TP(n+2) LED inverted |
 | `0008` | TP(n+3) LED inverted |
 | `0010` | TP(n+4) LED inverted |
+
+Expansion connector configuration (a bit mask):
+
+| Value | Meaning |
+|-------|---------|
+| `000100` | VDD |
+| `000004` | TP2 |
+| `000001` | TP3 |
+| `000010` | TP4 |
+| `000040` | TP5 |
+| `010000` | TP6 |
+| `040000` | TP7 |
+| `100000` | TP8 |
+| `400000` | TP9 |
+| `800000` | TP10 |
+| `200000` | TP12 |
+| `000008` | TP13 |
+| `000002` | TP14 |
+| `008000` | TP15 |
+| `000020` | TP16 |
+| `020000` | TP17 |
+| `002000` | TP18 |
+| `000800` | TP19 |
+| `080000` | TP20 |
