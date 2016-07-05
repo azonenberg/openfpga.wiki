@@ -172,14 +172,14 @@ This command reads back the oscillator frequency after WRITE `4204`.
 
 ### WRITE `033f` / WRITE `0318`
 
-This command transfers the bitstream with the purpose of verification.
+This command transfers the bitstream to the device.
 
 With sequence number `04`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
 | `04`   | `01`   | Unknown; observed as `08` |
-| `07`   | `02`   | The number of SCL cycles to use, `0898` (including the trailing cycles) |
+| `07`   | `02`   | The number of SCL cycles to use |
 | `09`   | `38`   | reg<0:447> |
 
 With sequence number `03`:
@@ -206,6 +206,8 @@ With sequence number `00`:
 |--------|--------|---------|
 | `04`   | `15`   | reg<1912:X>, 32 bits of unknown purpose, reg<X:2047> |
 
+The number of SCL cycles is 2048 (bitstream bits) + 32 (unknown purpose bits) + 8 (trailing bits).
+
 ### READ `073f` / READ `1a3f`
 
 Read back for WRITE `033f` / WRITE `0318`, respectively.
@@ -221,7 +223,7 @@ In a loop, searching by changing the trim value between `ff` to `00`:
 1. WRITE `4204`
 1. READ `423f`
 
-### Verifying
+### Downloading
 
 1. WRITE `033f` SEQ `04`
 1. READ `073f`
@@ -233,5 +235,3 @@ In a loop, searching by changing the trim value between `ff` to `00`:
 1. READ `073f`
 1. WRITE `0318` SEQ `00`
 1. READ `1a3f`
-
-It is unknown how to determine verification status.
