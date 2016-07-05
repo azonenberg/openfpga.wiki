@@ -16,6 +16,8 @@ The packet sequence number only makes sense in the case where a single command h
 
 Every byte not specified in the individual packet format was always observed as `00`.
 
+"Read back command for ..." means that the returned payload for this READ command is exactly the same as what was provided for the WRITE command it refers to.
+
 ## Packets
 
 ### WRITE `0500`
@@ -69,7 +71,7 @@ Format:
 | `33`   | `01`   | TP7..TP10 LED configuration |
 | `34`   | `01`   | TP12..TP15 LED configuration |
 | `35`   | `02`   | TP16..TP20 LED configuration |
-| `37`   | `01`   | "POWER" LED status? Always `01` |
+| `37`   | `01`   | "POWER" LED status? Observed as `01` |
 
 TPx output configuration:
 
@@ -146,15 +148,15 @@ This command trims the oscillator.
 | Offset | Length | Meaning |
 |--------|--------|---------|
 | `05`   | `01`   | Trim value |
-| `06`   | `06`   | Unknown; observed value `05040a110201` |
+| `06`   | `06`   | Unknown; observed as `05040a110201` |
 
 ### READ `493f`
 
-Read back for `490b`. Note that the payload is not identical.
+Read back for WRITE `490b`. Note that the payload is not identical.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `06`   | `06`   | Unknown; observed value `05040a110201` |
+| `06`   | `06`   | Unknown; observed as `05040a110201` |
 
 ### WRITE `4204`
 
@@ -168,6 +170,46 @@ This command reads back the oscillator frequency after WRITE `4204`.
 |--------|--------|---------|
 | `06`   | `02`   | Oscillator frequency |
 
+### WRITE `033f` / WRITE `0318`
+
+This command transfers the bitstream with the purpose of verification.
+
+With sequence number `04`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | Unknown; observed as `08` |
+| `07`   | `02`   | The number of SCL cycles to use, `0898` (including the trailing cycles) |
+| `09`   | `38`   | reg<0:447> |
+
+With sequence number `03`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3d`   | reg<448:935> |
+
+With sequence number `02`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3d`   | reg<936:1423> |
+
+With sequence number `01`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3d`   | reg<1424:1911> |
+
+With sequence number `00`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `15`   | reg<1912:X>, 32 bits of unknown purpose, reg<X:2047> |
+
+### READ `073f` / READ `1a3f`
+
+Read back for WRITE `033f` / WRITE `0318`, respectively.
+
 ## Command sequences
 
 ### Trimming
@@ -175,6 +217,19 @@ This command reads back the oscillator frequency after WRITE `4204`.
 In a loop, searching by changing the trim value between `ff` to `00`:
 
 1. WRITE `490b`
-2. READ `493f`
-3. WRITE `4204`
-4. READ `423f`
+1. READ `493f`
+1. WRITE `4204`
+1. READ `423f`
+
+### Verifying
+
+1. WRITE `033f` SEQ `04`
+1. READ `073f`
+1. WRITE `033f` SEQ `03`
+1. READ `073f`
+1. WRITE `033f` SEQ `02`
+1. READ `073f`
+1. WRITE `033f` SEQ `01`
+1. READ `073f`
+1. WRITE `0318` SEQ `00`
+1. READ `1a3f`
