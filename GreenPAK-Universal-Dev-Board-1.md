@@ -145,8 +145,8 @@ This command trims the oscillator.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `01`   | `01`   | Trim value |
-| `02`   | `06`   | Unknown; observed value `05040a110201` |
+| `05`   | `01`   | Trim value |
+| `06`   | `06`   | Unknown; observed value `05040a110201` |
 
 ### READ `493f`
 
@@ -154,7 +154,7 @@ Read back for `490b`. Note that the payload is not identical.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `02`   | `06`   | Unknown; observed value `05040a110201` |
+| `06`   | `06`   | Unknown; observed value `05040a110201` |
 
 ### WRITE `4204`
 
@@ -166,7 +166,7 @@ This command reads back the oscillator frequency after WRITE `4204`.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `02`   | `02`   | Oscillator frequency |
+| `06`   | `02`   | Oscillator frequency |
 
 ## Command sequences
 
