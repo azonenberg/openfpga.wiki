@@ -10,7 +10,9 @@ Overall URB payload format:
 |--------|--------|---------|
 | `00`   | `01`   | HID report number, always `01` |
 | `01`   | `02`   | Packet type |
-| `03`   | `01`   | Padding, always zero |
+| `03`   | `01`   | Packet sequence number |
+
+The packet sequence number is increasing from `00` for write packets that have to be split into several USB URBs. It is always `00` for read packets.
 
 ## Packets
 
