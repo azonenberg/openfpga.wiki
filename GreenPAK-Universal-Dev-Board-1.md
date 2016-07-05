@@ -12,7 +12,7 @@ Overall URB payload format:
 | `01`   | `02`   | Packet type |
 | `03`   | `01`   | Packet sequence number |
 
-The packet sequence number is increasing from `00` for write packets that have to be split into several USB URBs. It is always `00` for read packets.
+The packet sequence number only makes sense in the case where a single command has to be split between several packets because of the URB length limit. For write-type commands, the WRITE packet contains the amount of packets to be written after this one and its READ counterpart contains `00`. For read-type commands, the WRITE packet contains `00` and its READ counterpart contains the amount of packets to be read after this one.
 
 Every byte not specified in the individual packet format was always observed as `00`.
 
