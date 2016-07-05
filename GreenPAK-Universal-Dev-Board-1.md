@@ -173,6 +173,7 @@ This command reads back the oscillator frequency after WRITE `4204`.
 ### Trimming
 
 In a loop, searching by changing the trim value between `ff` to `00`:
+
 1. WRITE `490b`
 2. READ `493f`
 3. WRITE `4204`
