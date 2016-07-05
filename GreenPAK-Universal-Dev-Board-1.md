@@ -233,3 +233,5 @@ In a loop, searching by changing the trim value between `ff` to `00`:
 1. READ `073f`
 1. WRITE `0318` SEQ `00`
 1. READ `1a3f`
+
+It is unknown how to determine verification status.
