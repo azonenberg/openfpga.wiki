@@ -14,7 +14,17 @@ Overall URB payload format:
 
 The packet sequence number is increasing from `00` for write packets that have to be split into several USB URBs. It is always `00` for read packets.
 
+Every byte not specified in the individual packet format was always observed as `00`.
+
 ## Packets
+
+### WRITE `0500`
+
+This packet (likely) resets the board controller.
+
+### READ `053f`
+
+Read back for WRITE `0500`.
 
 ### WRITE `2104`
 
@@ -32,7 +42,7 @@ Read back for WRITE `2104`.
 
 This packet configures the I/O buffers, LEDs, and the expansion connector. 
 
-Format (everything not specified here was always observed as zeroed):
+Format:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
