@@ -85,7 +85,7 @@ TPx output configuration:
 | `0603` | Logic generator, open-drain + pull-down |
 | `0a03` | Logic generator, open-drain, drives HI |
 | `0803` | Logic generator, open-drain, drives LO |
-| `0e03` | Logic generator, open-drain, pull-up/down |
+| `0e03` | Logic generator, pull-up/down |
 
 TP3..TP6, TP7..TP10 and TP12..TP15 LED configuration (a bit mask):
 
