@@ -138,3 +138,42 @@ Expansion connector configuration (a bit mask):
 | `002000` | TP18 |
 | `000800` | TP19 |
 | `080000` | TP20 |
+
+### WRITE `490b`
+
+This command trims the oscillator.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `01`   | `01`   | Trim value |
+| `02`   | `06`   | Unknown; observed value `05040a110201` |
+
+### READ `493f`
+
+Read back for `490b`. Note that the payload is not identical.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `02`   | `06`   | Unknown; observed value `05040a110201` |
+
+### WRITE `4204`
+
+This command starts measuring the oscillator frequency.
+
+### READ `423f`
+
+This command reads back the oscillator frequency after WRITE `4204`.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `02`   | `02`   | Oscillator frequency |
+
+## Command sequences
+
+### Trimming
+
+In a loop, searching by changing the trim value between `ff` to `00`:
+1. WRITE `490b`
+2. READ `493f`
+3. WRITE `4204`
+4. READ `423f`
