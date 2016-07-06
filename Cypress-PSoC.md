@@ -33,6 +33,8 @@ Some PSoC Creator app notes and user guides describe the lower-level operation o
 
 ## Related Patents
 
+See [[Patent Excerpts]] for specific patent information.
+
 Patent | Description
 ---|---
 [US20080258760](https://www.google.com/patents/US20080258760) | System level interconnect with programmable switching

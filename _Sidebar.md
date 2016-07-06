@@ -6,3 +6,4 @@
       * [[Datapath Configuration]]
       * [[UDB Routing Configuration]]
     * [[DSI Registers]]
+  * [[Patent Excerpts]]
