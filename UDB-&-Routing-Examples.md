@@ -4,7 +4,7 @@ UDB array and routing configurations can be implemented on the PSoC over the Kit
 
 1. Erase the entire PSoC 5LP with Cypress PSoC Programmer. The register values won't stick otherwise.
 2. Get http://openocd.zylin.com/3221 in your openocd tree (psoc5lp support is already there: http://openocd.zylin.com/3410). Build & install.
-3. `sudo openocd -c "interface kitprog" -f target/psoc5.cfg -c "kitprog_acquire_psoc telnet_port 4444"`
+3. `sudo openocd -c "interface kitprog; kitprog_acquire_psoc" -f target/psoc5lp.cfg -c "telnet_port 4444"`
 4. `telnet localhost 4444`
 5. It should now be possible to read and write registers on the PSoC, but **don't** `halt` the PSoC. Some registers won't stick if you do.
 
