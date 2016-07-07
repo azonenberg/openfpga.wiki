@@ -8,11 +8,14 @@ Overall URB payload format:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `00`   | `01`   | HID report number, always `01` |
-| `01`   | `02`   | Packet type |
-| `03`   | `01`   | Packet sequence number |
+| `00`   | `01`   | Sequence number A (SEQA) |
+| `01`   | `01`   | Packet type |
+| `02`   | `01`   | Packet length |
+| `03`   | `01`   | Sequence number B (SEQB) |
 
-The packet sequence number only makes sense in the case where a single command has to be split between several packets because of the URB length limit. For write-type commands, the WRITE packet contains the amount of packets to be written after this one and its READ counterpart contains `00`. For read-type commands, the WRITE packet contains `00` and its READ counterpart contains the amount of packets to be read after this one.
+The function of sequence numbers A and B is not fully understood. Under most circumstances sequence number A is `01` and sequence number B is `00`.
+
+The packet length is offset by one. I.e. it is the index of the last meaningful byte in the URB payload.
 
 Every byte not specified in the individual packet format was always observed as `00`.
 
@@ -20,29 +23,56 @@ Every byte not specified in the individual packet format was always observed as 
 
 ## Packets
 
-### WRITE `0500`
+### WRITE `02`
 
-This packet (likely) resets the board controller.
-
-### READ `053f`
-
-Read back for WRITE `0500`.
-
-### WRITE `2104`
-
-This packet turns the STATUS LED on and off.
+This command starts transferring the bitstream out of the device.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `04`   | `01`   | STATUS LED enabled |
+| `04`   | `03`   | Unknown; observed as `c007d0` |
+| `07`   | `02`   | The total number of SCL cycles to use (see WRITE `03`) |
 
-### READ `213f`
+### WRITE `03`
 
-Read back for WRITE `2104`.
+This command transfers the bitstream to the device.
 
-### WRITE `0439`
+With SEQA=`01`, SEQB=`04`:
 
-This packet configures the I/O buffers, LEDs, and the expansion connector. 
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `03`   | Unknown; observed as `080000` |
+| `07`   | `02`   | The number of SCL cycles to use |
+| `09`   | `38`   | reg&lt;0:447> |
+
+With SEQA=`02`, SEQB=`03`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3d`   | reg&lt;448:935> |
+
+With SEQA=`03`, SEQB=`02`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3d`   | reg&lt;936:1423> |
+
+With SEQA=`04`, SEQB=`01`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3d`   | reg&lt;1424:1911> |
+
+With SEQA=`05`, SEQB=`00`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `15`   | reg&lt;1912:X>, 32 bits of unknown purpose, reg&lt;X:2047> |
+
+The number of SCL cycles is 2048 (bitstream bits) + 32 (unknown purpose bits) + 8 (trailing bits).
+
+### WRITE `04`
+
+This packet configures the I/O buffers, LEDs, and the expansion connector.
 
 Format:
 
@@ -71,7 +101,7 @@ Format:
 | `33`   | `01`   | TP7..TP10 LED configuration |
 | `34`   | `01`   | TP12..TP15 LED configuration |
 | `35`   | `02`   | TP16..TP20 LED configuration |
-| `37`   | `01`   | "POWER" LED status? Observed as `01` |
+| `37`   | `03`   | Unknown; observed as `010000` |
 
 TPx output configuration:
 
@@ -141,76 +171,145 @@ Expansion connector configuration (a bit mask):
 | `000800` | TP19 |
 | `080000` | TP20 |
 
-### WRITE `490b`
+### WRITE `05`
+
+This packet (likely) resets the board controller.
+
+### READ `05`
+
+Response to WRITE `05`; reset acknowledgement.
+
+### WRITE `07`
+
+This command continues transferring the bitstream out of the device.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `03`   | Unknown; observed as `c007d0` |
+| `07`   | `02`   | The total number of SCL cycles to use (see WRITE `03`) |
+
+### READ `07`
+
+Response to WRITE `03`; bitstream acknowledgement, more data required.
+
+### WRITE `08`
+
+This command confgiures a signal generator.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | Generator type; `01`=logic generator, `02`=signal generator |
+| `05`   | `01`   | Test point index; `01`=VDD, `02`=TP2, ..., `0a`=TP10, `0c`=TP12, ..., `14`=TP20 |
+| `06`   | `01`   | Pre-start state; `00`=low, `01`=start point, `02`=hi-Z |
+| `07`   | `01`   | Repeat count; `00`=forever, `01`=once, `02`=twice, ... |
+| `08`   | `01`   | End state; `00`=pre-start state, `01`=keep last state |
+| `09`   | `02`   | Initial voltage |
+| `11`   | `02`   | Point 1: ramp delay |
+| `13`   | `02`   | Point 1: ramp voltage, integral step part |
+| `15`   | `02`   | Point 1: ramp voltage, step sign and fractional step part |
+| `17`   | `02`   | Point 2: ramp delay |
+| `19`   | `02`   | Point 2: ramp voltage, integral step part |
+| `1b`   | `02`   | Point 2: ramp voltage, step sign and fractional step part |
+| ...    | ...    | ... |
+
+Voltages are specified with 1LSB corresponding to 1.362mV. Tolerance is ±30mV on VCC and ±7mV on all other outputs.
+
+Delays are specified with 1LSB corresponding to 0.1ms, with `0000` corresponding to the delay of 0.1ms.
+
+Ramping is specified as follows. Every 0.1ms, the voltage is increased by a 16.15 fixed point number comprised by the entire integral and low 15 bits of the fractional ramp voltage parts. The sign of this number is specified by bit 15 of the fractional ramp voltage part.
+
+### WRITE `09`
+
+This command starts or stops one or more signal generators at once.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | VDD generator command |
+| `05`   | `01`   | TP2 generator command |
+| `06`   | `01`   | TP3 generator command |
+| `07`   | `01`   | TP4 generator command |
+| `08`   | `01`   | TP5 generator command |
+| `09`   | `01`   | TP6 generator command
+| `0a`   | `01`   | TP7 generator command |
+| `0b`   | `01`   | TP8 generator command |
+| `0c`   | `01`   | TP9 generator command |
+| `0d`   | `01`   | TP10 generator command |
+| `0e`   | `01`   | TP12 generator command |
+| `0f`   | `01`   | TP13 generator command |
+| `10`   | `01`   | TP14 generator command |
+| `11`   | `01`   | TP15 generator command |
+| `12`   | `01`   | TP16 generator command |
+| `13`   | `01`   | TP17 generator command |
+| `14`   | `01`   | TP18 generator command |
+| `15`   | `01`   | TP19 generator command |
+| `16`   | `01`   | TP20 generator command |
+
+Generator command:
+
+| Value | Meaning |
+|-------|---------|
+| `00`  | Pause |
+| `01`  | Start |
+| `02`  | Stop |
+| `03`  | NOP |
+
+### READ `13`
+
+Response to WRITE `02` and WRITE `07`.
+
+The exact placement of the bitstrem is unknown.
+
+### READ `1a`
+
+Response to WRITE `03`; bitstream acknowledgement, no more data required.
+
+### WRITE `21`
+
+This command turns the STATUS LED on and off.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | STATUS LED enabled |
+
+### READ `21`
+
+Response to WRITE `21`; STATUS LED change acknowledgement.
+
+### WRITE `42`
+
+This command measures the oscillator frequency.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | Unknown; observed as `00` |
+
+### READ `42`
+
+Response to `WRITE 42`; measured oscillator frequency.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `02`   | Unknown; observed as `0000` |
+| `06`   | `02`   | Oscillator frequency |
+
+### WRITE `49`
 
 This command trims the oscillator.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
+| `04`   | `01`   | Unknown; observed as `00` |
 | `05`   | `01`   | Trim value |
 | `06`   | `06`   | Unknown; observed as `05040a110201` |
 
-### READ `493f`
+### READ `49`
 
-Read back for WRITE `490b`. Note that the payload is not identical.
+Response to `WRITE 49`; oscillator trimming acknowledgement.
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
+| `04`   | `02`   | Unknown; observed as `0000` |
 | `06`   | `06`   | Unknown; observed as `05040a110201` |
-
-### WRITE `4204`
-
-This command starts measuring the oscillator frequency.
-
-### READ `423f`
-
-This command reads back the oscillator frequency after WRITE `4204`.
-
-| Offset | Length | Meaning |
-|--------|--------|---------|
-| `06`   | `02`   | Oscillator frequency |
-
-### WRITE `033f` / WRITE `0318`
-
-This command transfers the bitstream to the device.
-
-With sequence number `04`:
-
-| Offset | Length | Meaning |
-|--------|--------|---------|
-| `04`   | `01`   | Unknown; observed as `08` |
-| `07`   | `02`   | The number of SCL cycles to use |
-| `09`   | `38`   | reg<0:447> |
-
-With sequence number `03`:
-
-| Offset | Length | Meaning |
-|--------|--------|---------|
-| `04`   | `3d`   | reg<448:935> |
-
-With sequence number `02`:
-
-| Offset | Length | Meaning |
-|--------|--------|---------|
-| `04`   | `3d`   | reg<936:1423> |
-
-With sequence number `01`:
-
-| Offset | Length | Meaning |
-|--------|--------|---------|
-| `04`   | `3d`   | reg<1424:1911> |
-
-With sequence number `00`:
-
-| Offset | Length | Meaning |
-|--------|--------|---------|
-| `04`   | `15`   | reg<1912:X>, 32 bits of unknown purpose, reg<X:2047> |
-
-The number of SCL cycles is 2048 (bitstream bits) + 32 (unknown purpose bits) + 8 (trailing bits).
-
-### READ `073f` / READ `1a3f`
-
-Read back for WRITE `033f` / WRITE `0318`, respectively.
 
 ## Command sequences
 
@@ -218,20 +317,33 @@ Read back for WRITE `033f` / WRITE `0318`, respectively.
 
 In a loop, searching by changing the trim value between `ff` to `00`:
 
-1. WRITE `490b`
-1. READ `493f`
-1. WRITE `4204`
-1. READ `423f`
+1. WRITE `49`
+1. READ `49`
+1. WRITE `42`
+1. READ `42`
 
 ### Downloading
 
-1. WRITE `033f` SEQ `04`
-1. READ `073f`
-1. WRITE `033f` SEQ `03`
-1. READ `073f`
-1. WRITE `033f` SEQ `02`
-1. READ `073f`
-1. WRITE `033f` SEQ `01`
-1. READ `073f`
-1. WRITE `0318` SEQ `00`
-1. READ `1a3f`
+1. WRITE `03` SEQA=`01` SEQB=`04`
+1. READ `07`
+1. WRITE `03` SEQA=`02` SEQB=`03`
+1. READ `07`
+1. WRITE `03` SEQA=`03` SEQB=`02`
+1. READ `07`
+1. WRITE `03` SEQA=`04` SEQB=`01`
+1. READ `07`
+1. WRITE `03` SEQA=`05` SEQB=`00`
+1. READ `1a`
+
+### Uploading
+
+1. WRITE `02`
+1. READ `13` SEQB=`04`
+1. WRITE `07`
+1. READ `13` SEQB=`04`
+1. WRITE `07`
+1. READ `13` SEQB=`04`
+1. WRITE `07`
+1. READ `13` SEQB=`04`
+1. WRITE `07`
+1. READ `13` SEQB=`04`
