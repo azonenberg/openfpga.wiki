@@ -2,11 +2,12 @@
 
 UDB array and routing configurations can be implemented on the PSoC over the KitProg SWD debugger/programmer without involving the ARM core:
 
-1. Erase the entire PSoC 5LP with Cypress PSoC Programmer. The register values won't stick otherwise.
-2. Get http://openocd.zylin.com/3221 in your openocd tree (psoc5lp support is already there: http://openocd.zylin.com/3410). Build & install.
+1. Get kitprog and kitprog flash erasing support in your openocd tree (psoc5lp support is already there: http://openocd.zylin.com/3410): `git clone http://openocd.zylin.com/openocd; cd openocd; git pull http://openocd.zylin.com/openocd refs/changes/21/3221/11; git pull --rebase http://openocd.zylin.com/openocd refs/changes/32/3432/14`
+2. Build & install.
 3. `sudo openocd -c "interface kitprog; kitprog_acquire_psoc" -f target/psoc5lp.cfg -c "telnet_port 4444"`
-4. `telnet localhost 4444`
-5. It should now be possible to read and write registers on the PSoC, but **don't** `halt` the PSoC. Some registers won't stick if you do.
+4. Erase the entire PSoC 5LP flash. The register values won't stick otherwise.
+5. `telnet localhost 4444`
+6. It should now be possible to read and write registers on the PSoC, but **don't** `halt` the PSoC. Some registers won't stick if you do.
 
 >       psoc5lp.cpu mdb address [count]
 >             Display target memory as 8-bit bytes
