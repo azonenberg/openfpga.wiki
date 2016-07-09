@@ -271,7 +271,7 @@ Generator command:
 
 Response to WRITE `02` and WRITE `07`.
 
-The exact placement of the bitstrem is unknown.
+The exact placement of the bitstream is not yet documented.
 
 ### READ `1a`
 
@@ -288,6 +288,28 @@ This command turns the STATUS LED on and off.
 ### READ `21`
 
 Response to WRITE `21`; STATUS LED change acknowledgement.
+
+### WRITE `25`
+
+This command chooses the part that the board will interface with.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `04`   | Part ID |
+
+Part IDs:
+
+| Value | Meaning |
+|-------|---------|
+| `11000000` | Unknown |
+| `14000000` | Unknown |
+| `62000000` | SLG46620V |
+| `72000000` | Unknown |
+| `62000000` | Unknown |
+
+### READ `25`
+
+Response to WRITE `25`; part change acknowledgement.
 
 ### WRITE `42`
 
