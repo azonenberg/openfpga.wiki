@@ -1,4 +1,4 @@
-This page describes the USB protocol used by the GreenPAK Universal Dev Board 1, as shipped in the [GreenPAK 4 Development Kit](http://www.silego.com/buy/index.php?main_page=product_info&products_id=388) and probably others as well. Protocol RE is done by @whitequark with board revision v1.3.1 and firmware v2.4.
+This page describes the USB protocol used by the GreenPAK Universal Dev Board 1, as shipped in all GreenPAK Development Kits except the GreenPAK1 one. Protocol RE is done by @whitequark with board revision v1.3.1 and firmware v2.4.
 
 The board speaks two protocols, both of which are based on USBHID. They use interrupt URBs, always with a 64 byte payload. All numbers below are in hexadecimal.
 
