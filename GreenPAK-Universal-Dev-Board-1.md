@@ -18,6 +18,8 @@ The command `09`, with the rest of the packet being zeroed, switches the board i
 
 ## Main protocol
 
+After switching mode, the board lights up a white LED and enumerates as 0f0f:0006.
+
 Overall payload format:
 
 | Offset | Length | Meaning |
@@ -56,33 +58,31 @@ With SEQA=`01`, SEQB=`04`:
 |--------|--------|---------|
 | `04`   | `03`   | Unknown; observed as `080000` |
 | `07`   | `02`   | The number of SCL cycles to use |
-| `09`   | `38`   | reg&lt;0:447> |
+| `09`   | `37`   | reg&lt;0:439> |
 
 With SEQA=`02`, SEQB=`03`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `04`   | `3d`   | reg&lt;448:935> |
+| `04`   | `3c`   | reg&lt;440:919> |
 
 With SEQA=`03`, SEQB=`02`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `04`   | `3d`   | reg&lt;936:1423> |
+| `04`   | `3c`   | reg&lt;920:1399> |
 
 With SEQA=`04`, SEQB=`01`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `04`   | `3d`   | reg&lt;1424:1911> |
+| `04`   | `3c`   | reg&lt;1400:1879> |
 
 With SEQA=`05`, SEQB=`00`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `04`   | `15`   | reg&lt;1912:X>, 32 bits of unknown purpose, reg&lt;X:2047> |
-
-The number of SCL cycles is 2048 (bitstream bits) + 32 (unknown purpose bits) + 8 (trailing bits).
+| `04`   | `15`   | reg&lt;1880:2047> |
 
 ### WRITE `04`
 
