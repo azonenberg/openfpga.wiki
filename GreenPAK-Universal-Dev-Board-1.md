@@ -1,10 +1,24 @@
 This page describes the USB protocol used by the GreenPAK Universal Dev Board 1, as shipped in the [GreenPAK 4 Development Kit](http://www.silego.com/buy/index.php?main_page=product_info&products_id=388) and probably others as well. Protocol RE is done by @whitequark with board revision v1.3.1 and firmware v2.4.
 
-## Protocol
+The board speaks two protocols, both of which are based on USBHID. They use interrupt URBs, always with a 64 byte payload. All numbers below are in hexadecimal.
 
-The protocol is based on USBHID. It uses interrupt URBs, always with a 63 byte payload. All numbers below are in hexadecimal.
+## Bootloader protocol
 
-Overall URB payload format:
+After plugging in, the board lights up a white LED and enumerates as 0f0f:8006. In this state it is not operational, and it is necessary to send it a command to make it so. The Silego tool will proceed to chat a bit with it in a protocol that is not readily identifiable, but most of it does not appear to be necessary.
+
+Overall payload format:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `00`   | `3c`   | Unknown |
+| `3c`   | `01`   | Command |
+| `3d`   | `03`   | Unknown |
+
+The command `09`, with the rest of the packet being zeroed, switches the board into operational mode. All other commands are not understood.
+
+## Main protocol
+
+Overall payload format:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
