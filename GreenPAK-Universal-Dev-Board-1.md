@@ -18,7 +18,7 @@ The command `09`, with the rest of the packet being zeroed, switches the board i
 
 ## Main protocol
 
-After switching mode, the board lights up a white LED and enumerates as 0f0f:0006.
+After switching mode, the board lights up an orange LED and enumerates as 0f0f:0006.
 
 Overall payload format:
 
