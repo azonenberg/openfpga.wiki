@@ -266,6 +266,7 @@ Generator command:
 | `01`  | Start |
 | `02`  | Stop |
 | `03`  | NOP |
+| `07`  | Reset |
 
 ### READ `13`
 
