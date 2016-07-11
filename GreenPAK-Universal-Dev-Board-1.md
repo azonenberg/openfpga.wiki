@@ -50,7 +50,7 @@ This command starts transferring the bitstream out of the device.
 
 ### WRITE `03`
 
-This command transfers the bitstream to the device.
+This command transfers the bitstream to the device. This command also disengages the expansion connector buffers and resets the VDD signal generator to 3.3V as a part of its operation.
 
 With SEQA=`01`, SEQB=`04`:
 
