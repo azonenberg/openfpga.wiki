@@ -25,7 +25,7 @@ Source: [PSoC 5LP Architecture TRM: Figure 21-2. PLD 12C4 Structure](http://www.
 |    0x38 | PLD0_MC_CEN_CONST | PLD1_MC_CEN_CONST | PLD0_MC_XORFB  | PLD1_MC_XORFB  |
 |    0x3C | PLD0_MC_SET_RESET | PLD1_MC_SET_RESET | PLD0_MC_BYPASS | PLD1_MC_BYPASS |
 
-These register addresses are from the [PSoC 5LP Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual).
+These register addresses are from the [PSoC 5LP Registers TRM][reg-trm].
 
 ### Input Term Configuration
 
@@ -47,9 +47,11 @@ Source: [PSoC 5LP Architecture TRM: Figure 21-3. Macrocell Architecture](http://
 
 #### Register Map
 
-The following information comes from the [Registers TRM](http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual).
+The following information comes from the [Registers TRM][reg-trm].
 
 * `COEN` and `CONST` are controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_CEN_CONST` registers.
 * `XORFB[1:0]` is controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_XORFB` registers.
 * `RSEL` and `SSEL` are controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_SET_RESET` registers.
 * `BYP` is controlled by the `B[0..3]_P[0..7]_U[0..1]_MC_CFG_BYPASS` registers.
+
+[reg-trm]: http://www.cypress.com/documentation/technical-reference-manuals/psoc-5lp-registers-trm-technical-reference-manual
