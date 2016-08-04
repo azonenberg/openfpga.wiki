@@ -1,10 +1,10 @@
-## US8026739 - System level interconnect with programmable switching
+# System level interconnect with programmable switching
 
 [![Figure 1](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/US08026739-20110927-D00001.png)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/US08026739-20110927-D00001.png)
 
 > FIG. 1 is a high level view of a Universal Digital Block (UDB) array 110 contained within a Programmable System on a Chip (PSoC) Integrated Circuit (IC) 100. The UDB array 110 includes a programmable interconnect matrix 130 that connects together the different UDBs 120. The individual UDBs 120 each include a collection of uncommitted logic in the form of Programmable Logic Devices (PLDs) and structural dedicated logic elements that form a datapath 210 shown in more detail in FIGS. 8 and 9.
 
-### UDB Array
+## UDB Array
 
 > The UDB array 110 is arranged into UDB pairs 122 that each include two UDBs 120 that can be tightly coupled to a shared horizontal routing channel 132. The UDB pairs 122 can also be programmably connected to the horizontal routing channels 132 of other UDB pairs 122 either in the same horizontal row or in different rows through vertical routing channels 134. The horizontal and vertical routing channels and other switching elements are all collectively referred to as the interconnect matrix 130.
 >
@@ -46,7 +46,7 @@
 >
 > When bit 162A is set, the buffer 164A drives one of the horizontal or vertical channel lines 166 from left to right. When bit 162B is set, the buffer 164B drives the same horizontal or vertical channel line 166 from right to left. If neither bit 162A nor bit 162B is set, the buffers 164A and 164B drive line 166 to a high impedance state.
 
-### Configuration and Programmability
+## Configuration and Programmability
 
 > Any combination of the switching elements 145, horizontal segmentation switches 152, and vertical segmentation switches 154 can be programmably configured to connect together almost any combination of external I/O pins 104 (FIG. 1), UDBs 120, and micro-controller system elements 170 and fixed peripherals 105 (FIG. 1).
 
@@ -64,7 +64,7 @@
 >
 > The programmability of the interconnect matrix 130 also allows any number, or all, of the I/O pins 104 to be undedicated and completely programmable to connect to any functional element in PSoC 100. For example, the pin 104 can operate as an input pin for any selectable functional element in FIG. 7. In another interconnect matrix configuration, the same pin 104 can operate as an output pin when connected to a first peripheral and operate as an output pin when connected to a different peripheral.
 
-### Universal Digital Block
+## Universal Digital Block
 
 [![Figure 8](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/US08026739-20110927-D00008.png)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/US08026739-20110927-D00008.png)
 
@@ -96,7 +96,7 @@
 >
 > The interconnect matrix 130 also requires little or no dedicated UDB block routing. All data, state, control, signaling, etc, can be routed through the interconnect matrix 130 in the UDB array 110. The array routing is efficient because there is little or no difference between a local UDB net and a net that spans the UDB array. Horizontal and vertical segmentation allow the array to be partitioned for increased efficiency and random access to the RAM 410 allow high speed configuration or on the fly reconfigurability.
 
-### System Level Interconnect
+## System Level Interconnect
 
 [![Figure 10](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/US08026739-20110927-D00010.png)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/US08026739-20110927-D00010.png)
 

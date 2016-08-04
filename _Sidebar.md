@@ -7,6 +7,6 @@
       * [[UDB Routing Configuration]]
     * [[DSI Registers]]
     * [[UDB & Routing Examples]]
-  * [[Patent Excerpts]]
+  * [[Patents|PSoC Patents]]
 * [[Silego GreenPak]]
   * [[GreenPAK Universal Dev Board 1]]
