@@ -115,7 +115,8 @@ Format:
 | `33`   | `01`   | TP7..TP10 LED configuration |
 | `34`   | `01`   | TP12..TP15 LED configuration |
 | `35`   | `02`   | TP16..TP20 LED configuration |
-| `37`   | `03`   | Unknown; observed as `010000` |
+| `37`   | `01`   | Internal VDD configuration |
+| `38`   | `02`   | Unknown; observed as `0000` |
 
 TPx output configuration:
 
@@ -184,6 +185,13 @@ Expansion connector configuration (a bit mask):
 | `002000` | TP18 |
 | `000800` | TP19 |
 | `080000` | TP20 |
+
+Internal VDD configuration:
+
+| Value | Meaning |
+|-------|---------|
+| `00` | Disabled |
+| `01` | Enabled |
 
 ### WRITE `05`
 
