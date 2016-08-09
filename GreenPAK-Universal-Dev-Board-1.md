@@ -128,6 +128,8 @@ TPx output configuration:
 | `0c00` | GND |
 | `0e01` | Pull-up |
 | `0e00` | Pull-down |
+| `0001` | Weak pull-up |
+| `0000` | Weak pull-down |
 | `0c03` | Logic generator, push-pull |
 | `0403` | Logic generator, open-drain + pull-up |
 | `0603` | Logic generator, open-drain + pull-down |
@@ -410,6 +412,21 @@ Response to `WRITE 49`; oscillator trimming acknowledgement.
 |--------|--------|---------|
 | `04`   | `02`   | Unknown; observed as `0000` |
 | `06`   | `06`   | Unknown; observed as `05040a110201` |
+
+## Unknown commands
+
+To clean up logs from known commands, use regex `(R|W.. .._(02|03|04|05|07|08|09|21|25|33|42|47|49)).*$`
+
+### During the startup sequence (i.e. just opening the emulator)
+
+  * `0a`: some kind of mega status
+  * `32`, `39`: performed in succession between uploading socket test bitstream and measuring, no reply
+  * `0f`: some kind of scan from `00` to `3d`
+
+### During refresh with no chip present
+
+  * `51`: performed at the end before `26`
+  * `26`: scanned 16 times at the end, after setting P2=float, P8,P9=OD+PU, rest PD; looks like I2C, so detection of GP5
 
 ## Command sequences
 
