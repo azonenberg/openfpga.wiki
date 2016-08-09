@@ -390,7 +390,7 @@ Response to `WRITE 47`; ADC measured value.
 |--------|--------|---------|
 | `04`   | `03`   | Signed voltage |
 
-Note that the voltage can and will go below zero. The full scale, with GND and VDD used as ADC rails, is `ffff00` to `090100`.
+Note that the voltage can and will go below zero. The full scale, with GND and VDD used as ADC rails, is `090000`; values from `ffff00` to `090100` are observed.
 
 ### WRITE `49`
 
