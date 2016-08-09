@@ -122,6 +122,7 @@ TPx output configuration:
 
 | Value  | Meaning |
 |--------|---------|
+| `0001` | Reset |
 | `0200` | N/C |
 | `0c01` | VDD |
 | `0c00` | GND |
@@ -133,6 +134,8 @@ TPx output configuration:
 | `0a03` | Logic generator, open-drain, drives HI |
 | `0803` | Logic generator, open-drain, drives LO |
 | `0e03` | Logic generator, pull-up/down |
+
+It is necessary to issue a reset, at least, after SRAM download, or else programmable outputs and indicator LEDs won't work.
 
 TP3..TP6, TP7..TP10 and TP12..TP15 LED configuration (a bit mask):
 
@@ -311,14 +314,46 @@ Part IDs:
 | Value | Meaning |
 |-------|---------|
 | `11000000` | Unknown |
-| `14000000` | Unknown |
+| `14000000` | SLG46140V |
 | `62000000` | SLG46620V |
 | `72000000` | Unknown |
-| `62000000` | Unknown |
 
 ### READ `25`
 
 Response to WRITE `25`; part change acknowledgement.
+
+### WRITE `33`
+
+This command chooses the pin that the ADC will measure. See WRITE `47`.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | Unknown; observed as `00` |
+| `05`   | `01`   | Pin selection |
+| `06`   | `01`   | Unknown; observed as `00` |
+
+Pins are represented as follows:
+
+| Value  | Meaning |
+|--------|---------|
+| `01`   | TP2 |
+| `02`   | TP3 |
+| `03`   | TP4 |
+| `04`   | TP5 |
+| `05`   | TP6 |
+| `06`   | TP7 |
+| `07`   | TP8 |
+| `08`   | TP9 |
+| `09`   | TP10 |
+| `0a`   | TP12 |
+| `0b`   | TP13 |
+| `0c`   | TP14 |
+| `0d`   | TP15 |
+| `0e`   | TP16 |
+| `0f`   | TP17 |
+| `10`   | TP18 |
+| `11`   | TP19 |
+| `12`   | TP20 |
 
 ### WRITE `42`
 
@@ -336,6 +371,26 @@ Response to `WRITE 42`; measured oscillator frequency.
 |--------|--------|---------|
 | `04`   | `02`   | Unknown; observed as `0000` |
 | `06`   | `02`   | Oscillator frequency |
+
+### WRITE `47`
+
+This command measures the voltage at pin selected with WRITE `33`.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | Conversion time |
+
+The conversion time field is a non-zero unsigned integer. The higher it is, the longer the conversion takes. On constant input, precision increases marginally. GP4 software uses `0a` for socket testing.
+
+### READ `47`
+
+Response to `WRITE 47`; ADC measured value.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `03`   | Signed voltage |
+
+Note that the voltage can and will go below zero. The full scale, with GND and VDD used as ADC rails, is `ffff00` to `090100`.
 
 ### WRITE `49`
 
