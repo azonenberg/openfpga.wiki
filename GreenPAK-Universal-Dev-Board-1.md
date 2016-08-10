@@ -56,7 +56,8 @@ With SEQA=`01`, SEQB=`04`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
-| `04`   | `03`   | Unknown; observed as `080000` |
+| `04`   | `01`   | Unknown; observed as `80` normally and `87` when trimming oscillators |
+| `05`   | `02`   | Unknown; observed as `0000` |
 | `07`   | `02`   | The number of SCL cycles to use |
 | `09`   | `37`   | reg&lt;0:439> |
 
