@@ -304,6 +304,8 @@ Response to WRITE `0a`; board status.
 
 The supply voltage #1 is slightly lower than supply voltage #2. Their units are exactly 1/2 of units used for WRITE `08`.
 
+The units for supply current are unknown, as I can't be arsed to use a meter. The idle current for an empty SLG46620V is `0026`.
+
 ### READ `13`
 
 Response to WRITE `02` and WRITE `07`.
@@ -314,7 +316,7 @@ With SEQB=`04`:
 |--------|--------|---------|
 | `04`   | `3c`   | reg&lt;0:479> |
 
-With SEQA=`02`, SEQB=`03`:
+With SEQB=`03`:
 
 | Offset | Length | Meaning |
 |--------|--------|---------|
