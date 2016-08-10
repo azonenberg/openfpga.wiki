@@ -281,11 +281,62 @@ Generator command:
 | `03`  | NOP |
 | `07`  | Reset |
 
+### WRITE `0a`
+
+This command requests board status.
+
+### READ `0a`
+
+Response to WRITE `0a`; board status.
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `03`   | Unknown; observed as `142400` |
+| `07`   | `01`   | First octet of part identifier (same as in WRITE `25`) |
+| `08`   | `03`   | Unknown; together with `07` reads as `ffffffff` with no IC present |
+| `0b`   | `01`   | `01` if external supply overcurrent is detected; `00` otherwise |
+| `0c`   | `01`   | `01` if supply undervoltage is detected; `00` otherwise |
+| `0d`   | `01`   | `02` if internal supply overcurrent is detected; `00` otherwise |
+| `0e`   | `02`   | Measured supply current |
+| `10`   | `02`   | Measured supply voltage #1 |
+| `12`   | `02`   | Measured supply voltage #2 |
+| `14`   | `10`   | Unknown; observed as `065e059c05d7063a00b200b100b90102` |
+
+The supply voltage #1 is slightly lower than supply voltage #2. Their units are exactly 1/2 of units used for WRITE `08`.
+
 ### READ `13`
 
 Response to WRITE `02` and WRITE `07`.
 
-The exact placement of the bitstream is not yet documented.
+With SEQB=`04`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;0:479> |
+
+With SEQA=`02`, SEQB=`03`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;480:959> |
+
+With SEQB=`02`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;960:1439> |
+
+With SEQB=`01`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;1440:1919> |
+
+With SEQB=`00`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `10`   | reg&lt;1920:2047> |
 
 ### READ `1a`
 
@@ -415,11 +466,10 @@ Response to `WRITE 49`; oscillator trimming acknowledgement.
 
 ## Unknown commands
 
-To clean up logs from known commands, use regex `(R|W.. .._(02|03|04|05|07|08|09|21|25|33|42|47|49)).*$`
+To clean up logs from known commands, use regex `(R|W.. .._(02|03|04|05|07|08|09|0a|21|25|33|42|47|49)).*$`
 
 ### During the startup sequence (i.e. just opening the emulator)
 
-  * `0a`: some kind of mega status
   * `32`, `39`: performed in succession between uploading socket test bitstream and measuring, no reply
   * `0f`: some kind of scan from `00` to `3d`
 
@@ -457,10 +507,10 @@ In a loop, searching by changing the trim value between `ff` to `00`:
 1. WRITE `02`
 1. READ `13` SEQB=`04`
 1. WRITE `07`
-1. READ `13` SEQB=`04`
+1. READ `13` SEQB=`03`
 1. WRITE `07`
-1. READ `13` SEQB=`04`
+1. READ `13` SEQB=`02`
 1. WRITE `07`
-1. READ `13` SEQB=`04`
+1. READ `13` SEQB=`01`
 1. WRITE `07`
-1. READ `13` SEQB=`04`
+1. READ `13` SEQB=`00`
