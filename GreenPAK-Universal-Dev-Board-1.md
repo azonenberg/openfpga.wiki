@@ -506,12 +506,18 @@ Response to `WRITE 49`; oscillator trimming acknowledgement.
 
 ## Unknown commands
 
-To clean up logs from known commands, use regex `(R|W.. .._(02|03|04|05|07|08|09|0a|21|25|33|42|47|49)).*$`
+To clean up logs from known commands, use regex `(R|W.. .._(01|02|03|04|05|07|08|09|0a|21|25|33|42|47|49)).*$`
 
 ### During the startup sequence (i.e. just opening the emulator)
 
-  * `32`, `39`: performed in succession between uploading socket test bitstream and measuring, no reply
-  * `0f`: some kind of scan from `00` to `3d`
+  * `32`: some sort of ADC mode selection; used before `47`
+  * `39`: always follows `32`, some sort of reset or commit
+  * `0f`: some kind of scan from `00` to `3d`, possibly ADC, but `49` may also be used to trim ADC
+
+### During flashing
+
+  * `30`: some sort of trimming-related setup; used before `49`
+  * `32` and `39` also present; `0f` is not (without any used ADC at least)
 
 ### During refresh with no chip present
 
