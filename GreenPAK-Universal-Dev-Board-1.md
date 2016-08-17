@@ -505,6 +505,19 @@ In a loop, searching by changing the trim value between `ff` to `00`:
 1. WRITE `03` SEQA=`05` SEQB=`00`
 1. READ `1a`
 
+### Flashing NVRAM
+
+1. WRITE `01` SEQA=`01` SEQB=`04`
+1. READ `07`
+1. WRITE `01` SEQA=`02` SEQB=`03`
+1. READ `07`
+1. WRITE `01` SEQA=`03` SEQB=`02`
+1. READ `07`
+1. WRITE `01` SEQA=`04` SEQB=`01`
+1. READ `07`
+1. WRITE `01` SEQA=`05` SEQB=`00`
+1. READ `11`
+
 ### Uploading
 
 1. WRITE `02`
