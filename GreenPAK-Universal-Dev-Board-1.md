@@ -39,6 +39,43 @@ Every byte not specified in the individual packet format was always observed as 
 
 ## Packets
 
+### WRITE `01`
+
+This command flashes the bitstream to the device.
+
+With SEQA=`01`, SEQB=`04`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `01`   | Unknown; observed as `80` |
+| `05`   | `02`   | Unknown; observed as `0000` |
+| `07`   | `02`   | The number of SCL cycles to use (`0828`) |
+| `09`   | `37`   | reg&lt;0:439> |
+
+With SEQA=`02`, SEQB=`03`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;440:919> |
+
+With SEQA=`03`, SEQB=`02`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;920:1399> |
+
+With SEQA=`04`, SEQB=`01`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `3c`   | reg&lt;1400:1879> |
+
+With SEQA=`05`, SEQB=`00`:
+
+| Offset | Length | Meaning |
+|--------|--------|---------|
+| `04`   | `15`   | reg&lt;1880:2047> |
+
 ### WRITE `02`
 
 This command starts transferring the bitstream out of the device.
@@ -46,11 +83,11 @@ This command starts transferring the bitstream out of the device.
 | Offset | Length | Meaning |
 |--------|--------|---------|
 | `04`   | `03`   | Unknown; observed as `c007d0` |
-| `07`   | `02`   | The total number of SCL cycles to use (see WRITE `03`) |
+| `07`   | `02`   | The total number of SCL cycles to use (`0828`) |
 
 ### WRITE `03`
 
-This command transfers the bitstream to the device. This command also disengages the expansion connector buffers and resets the VDD signal generator to 3.3V as a part of its operation.
+This command transfers the bitstream to the device.
 
 With SEQA=`01`, SEQB=`04`:
 
@@ -58,7 +95,7 @@ With SEQA=`01`, SEQB=`04`:
 |--------|--------|---------|
 | `04`   | `01`   | Unknown; observed as `80` normally and `87` when trimming oscillators |
 | `05`   | `02`   | Unknown; observed as `0000` |
-| `07`   | `02`   | The number of SCL cycles to use |
+| `07`   | `02`   | The number of SCL cycles to use (`0828`) |
 | `09`   | `37`   | reg&lt;0:439> |
 
 With SEQA=`02`, SEQB=`03`:
