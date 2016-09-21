@@ -2,10 +2,13 @@
 
 ##DSI Layout
 
-The DSI blocks exist in a row below the 4x4 UDB Bank 0 and the 4x2 UDB Bank 1 as well as above UDB Bank 0 and 1.
+The DSI blocks exist in two rows either above or below the 4x4 UDB Bank 0 and the 4x2 UDB Bank 1. UDB pairs are directly above or below their corresponding DSI blocks in the same order. 
 
-    Top DSI's:    Bank0: DSI4(unconfirmed), DSI5, DSI6, DSI7    Bank1: DSI12, DSI13
-    Bottom DSI's: Bank0: DSI0(unconfirmed), DSI1, DSI2, DSI3    Bank1: DSI8,  DSI9
+    Top DSI's:    Bank0: DSI4,  DSI5,  DSI6,  DSI7   Bank1: DSI12, DSI13
+                         B0_P4, B0_P5, B0_P6, B0_P7         B1_P4, B1_P5
+                         B0_P0, B0_P1, B0_P2, B0_P3,        B1_P2, B1_P3,
+    Bottom DSI's: Bank0: DSI0,  DSI1,  DSI2,  DSI3,  Bank1: DSI8,  DSI9
+
 
 ###DSI to Pin I/O
 An output pin can be [configured to be driven by 4 of the 8 available DSIs](http://www.cypress.com/file/136211/download#page=414) using PRTx_OUT_SEL0 and PRTx_OUT_SEL1 (Bank 0 has 4 top DSIs and 4 bottom DSIs).
