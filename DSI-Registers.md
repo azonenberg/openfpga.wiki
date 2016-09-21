@@ -9,6 +9,7 @@ The DSI blocks exist in two rows either above or below the 4x4 UDB Bank 0 and th
                          B0_P0, B0_P1, B0_P2, B0_P3,        B1_P2, B1_P3,
     Bottom DSI's: Bank0: DSI0,  DSI1,  DSI2,  DSI3,  Bank1: DSI8,  DSI9
 
+Continuing the scheme of numbering starting from the bottom left, register names containing `U0` indicate the bottom UDB in a pair. `U1` indicates the top UDB in a pair.
 
 ###DSI to Pin I/O
 An output pin can be [configured to be driven by 4 of the 8 available DSIs](http://www.cypress.com/file/136211/download#page=414) using PRTx_OUT_SEL0 and PRTx_OUT_SEL1 (Bank 0 has 4 top DSIs and 4 bottom DSIs).
