@@ -6,8 +6,8 @@ The DSI blocks exist in two rows either above or below the 4x4 UDB Bank 0 and th
 
                          PRT6   PRT2                        PRT1   PRT5
     Top DSI's:    Bank0: DSI4,  DSI5,  DSI6,  DSI7   Bank1: DSI12, DSI13
-                         B0_P4, B0_P5, B0_P6, B0_P7         B1_P4, B1_P5
-                         B0_P0, B0_P1, B0_P2, B0_P3,        B1_P2, B1_P3,
+                            B0_P4, B0_P5, B0_P6, B0_P7         B1_P4, B1_P5
+                            B0_P0, B0_P1, B0_P2, B0_P3,        B1_P2, B1_P3,
     Bottom DSI's: Bank0: DSI0,  DSI1,  DSI2,  DSI3,  Bank1: DSI8,  DSI9
                          PRT4   PRT0                        PRT15  PRT12&3
 
