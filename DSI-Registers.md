@@ -8,8 +8,8 @@ The DSI blocks exist in two rows either above or below the 4x4 UDB Bank 0 and th
     Top DSI's:    DSI4   DSI5   DSI6   DSI7   DSI12  DSI13
                      B0_P4  B0_P5  B0_P6  B0_P7  B1_P4  B1_P5
                      B0_P0  B0_P1  B0_P2  B0_P3  B1_P2  B1_P3
-    Bottom DSI's: DSI0   DSI1   DSI2   DSI3   DSI8   DSI9
-                  PRT4   PRT0                 PRT15  PRT12&3
+    Bottom DSI's: DSI0   DSI1   DSI2   DSI3   DSI9   DSI8
+                  PRT4   PRT0          PRT3   PRT12  PRT15
 
 There is connectivity across DSI's over or under different UDB Banks but not across internal UDB array routing of different UDB Banks. If you want to get two inputs from PRT1, implement an XOR gate in B1_P4, and then route the output to PRT2, you will need to route your output of B1_P4 back into the DSI to get to DSI5 and PRT2.
 
