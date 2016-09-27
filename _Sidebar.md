@@ -5,9 +5,8 @@
       * [[PLD Configuration]]
       * [[Datapath Configuration]]
     * [[Digital System Routing]]
-      * [[Routing Tiles]]
-      * [[DSI Registers]]
-      * [[UDB Routing Configuration]]
+      * [Digital System Layout](https://github.com/azonenberg/openfpga/wiki/Digital-System-Routing#digital-system-layout)
+      * [Routing Tiles](https://github.com/azonenberg/openfpga/wiki/Digital-System-Routing#routing-tiles)
     * [[UDB & Routing Examples]]
   * [[Patents|PSoC Patents]]
     * [[US8026739|Patent US8026739]]
