@@ -25,7 +25,7 @@ Input *ports* are [connected directly](http://www.cypress.com/file/302956/downlo
     DSI[0..15]_DSIINP4
     DSI[0..15]_DSIINP5
 
-work like the [PLD PI tiles](https://github.com/azonenberg/openfpga/wiki/Digital-System/_edit#pld-port-interface-pi-tiles). Each bit represents an input pin of the DSI's corresponding port for top row DSIs these bits are spread out over the bottom nybles of the aforementioned registers (but flipped). The high nyble is not implemented in top DSI blocks. For the bottom DSI blocks, same thing except the high nyble is used (not flipped) and the low nyble is not implemented.
+work like the [PLD PI tiles](#pld-port-interface-pi-tiles). Each bit represents an input pin of the DSI's corresponding port for top row DSIs these bits are spread out over the bottom nybles of the aforementioned registers (but flipped). The high nyble is not implemented in top DSI blocks. For the bottom DSI blocks, same thing except the high nyble is used (not flipped) and the low nyble is not implemented.
 
 ####UDB Interface
 
