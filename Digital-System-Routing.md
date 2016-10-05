@@ -37,7 +37,7 @@ There are three 4 bit fields to for each PLD. These bits connect the Input Terms
 
 #####Examples
 
-Connect IT1 and IT4 of the bottom UDB (U0) of Pair 4 in Bank 1:
+Connect IT1 and IT4 of the bottom UDB of Pair 4 in Bank 1:
 
     B1_P4_ROUTE_PLD0IN0 <- 0x20 # IT1
     B1_P4_ROUTE_PLD0IN1 <- 0x10 # IT4
@@ -49,7 +49,7 @@ Connect IT1 and IT4 of the top UDB (U1) of Pair 4 in Bank 1:
     B1_P4_ROUTE_PLD0IN1 <- 0x08 # IT4
     B1_P4_ROUTE_PLD0IN2 <- 0x00
 
-
+In `B1_P4`, U0 is the bottom UDB and U1 is the top UDB. Use the pattern in [the diagram above](#digital-system-layout) to determine which of U0 and U1 is the upper UDB and which is the lower UDB.
 
 ###Horizontal Channels (HC)
 
