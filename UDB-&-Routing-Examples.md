@@ -1,4 +1,4 @@
-#Reading and Writing PSoC registers from the KitProg
+##Reading and Writing PSoC registers from the KitProg
 
 UDB array and routing configurations can be implemented on the PSoC over the KitProg SWD debugger/programmer without involving the ARM core:
 
@@ -23,3 +23,10 @@ UDB array and routing configurations can be implemented on the PSoC over the Kit
 >             Write 16-bit half-word(s) to target memory
 >       psoc5lp.cpu mww address data [count]
 >             Write 32-bit word(s) to target memory
+
+
+##flashing an image
+
+    halt; psoc5lp mass_erase 0; flash write_bank 0 demo.bin 0x0; kitprog reset_target
+
+The repository https://github.com/kiml/PSOC_compiler contains some examples that will run on the PSoC 5LP from the ARM as well as a way to include startup config.
