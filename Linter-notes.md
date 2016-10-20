@@ -26,12 +26,24 @@ These are blatantly illegal, generate an error for sure
 * `assign` to a variable of `reg` type
 * Use of `#` delays (outside sim code)
 
+## Clock domain crossing
+
+This might be best done as a separate step (analysis on post-synthesis netlist)
+
+* Require all signals originating at a top-level module port to be tagged `(* REFCLK = "clock_name" *)`
+* If no REFCLK constraint, the signal is assumed asynchronous to all clocks in the design
+* All signals driving the input of a flipflop must be either
+** Clocked by the same clock as the FF
+** Tagged REFCLK = (same clock as the FF)
+* The only exception is if the load FF is tagged (* CROSS_CLOCK *), indicating this is a deliberate clock domain crossing
+* TODO: how to handle PLLs etc
+* Otherwise, flag all clock domain crossings as potential timing errors
+
 ## TODO
 
 Things that we know need discussion, but don't have a set of rules yet
 
 * Rules re sign extension, truncation, etc
-* Clock domain crossing - prohibit use of a signal in another clock domain without an explicit "this is an intentional domain crossing" flag?
 
 # Linters
 
