@@ -28,6 +28,8 @@ These are blatantly illegal, generate an error for sure
 
 ## Clock domain crossing
 
+Just some musings here, nothing is definite...
+
 This might be best done as a separate step (analysis on post-synthesis netlist)
 
 * Require all signals originating at a top-level module port to be tagged `(* REFCLK = "clock_name" *)`
