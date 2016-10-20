@@ -1,0 +1,32 @@
+# Wishlist
+
+This is a list of common Verilog coding errors, and best practices. TODO: make a similar page/section for VHDL.
+
+The goal is to acquire a F/OSS linter which detects all of these errors and enforces these best practices. This may be done by using an existing tool (if one can be found), writing patches to improve an existing tool, or creating a new tool from scratch. The choice of which path to take will be made after this list is closer to final.
+
+## Best practices
+
+These are legal, but discouraged (generate a warning?)
+
+* `` `default_nettype none`` is required at the start of each HDL file, before any declarations
+* Mixing `<=` and `=` assignments in the same `always` block is prohibited
+* (questionable, discuss:) `=` assignments are prohibited in clocked `always` blocks; possibly allow in combinatorial `always` blocks
+* All conditional paths in a combinatorial `always` block must assign all variables
+* Combinatorial `always` blocks must use `*` rather than an explicit sensitivity list
+
+## Errors
+
+These are blatantly illegal, generate an error for sure
+
+* Multiple `always` blocks driving one net
+* Multiple `assign` statements driving one net
+* `assign` to a variable of `reg` type
+* Use of `#` delays (outside sim code)
+
+# Linters
+
+This list includes both pure linters and tools which include some level of linting as one of their functions. F/OSS tools only, please.
+
+* Icarus Verilog
+* Verilator
+* Yosys read_verilog 
