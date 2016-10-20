@@ -4,6 +4,8 @@ This is a list of common Verilog coding errors, and best practices. TODO: make a
 
 The goal is to acquire a F/OSS linter which detects all of these errors and enforces these best practices. This may be done by using an existing tool (if one can be found), writing patches to improve an existing tool, or creating a new tool from scratch. The choice of which path to take will be made after this list is closer to final.
 
+So far, this list is largely based on azonenberg's personal recollections of bugs he's found in his own code. Contributions are welcome!
+
 ## Best practices
 
 These are legal, but discouraged (generate a warning?)
