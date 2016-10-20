@@ -15,8 +15,6 @@ Xilinx 7 series | Wishlist, no actual work done | |
 
 TODO: List other projects here to avoid duplicating work
 
-* IceStorm
-
 Project | Description
 ---|---
 [Yosys](http://www.clifford.at/yosys/) | Open Verilog synthesis for a number of FPGAs
@@ -24,3 +22,7 @@ Project | Description
 [IceStorm](http://www.clifford.at/icestorm/) | Bitstream manipulation tools for iCE40 FPGAs
 [fpgatools](https://github.com/Wolfgang-Spraul/fpgatools) | FPGA toolchain for xc6slx9
 [fpgalivereprog](https://pikacode.com/vjp/fpgalivereprog/) | full dynamic partial live reconfiguration for xc6slx9 FPGA ([spec](https://vjordan.info/flr/), [blog](https://vjordan.info/log/fpga/category/fpga.html))
+
+# Miscellaneous
+
+[[Linter notes]]
