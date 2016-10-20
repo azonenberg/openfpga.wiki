@@ -12,11 +12,13 @@ These are legal, but discouraged (generate a warning?)
 
 * `` `default_nettype none`` is required at the start of each HDL file, before any declarations
 * Mixing `<=` and `=` assignments in the same `always` block is prohibited
-* (questionable, discuss:) `=` assignments are prohibited in clocked `always` blocks; possibly allow in combinatorial `always` blocks
 * All conditional paths in a combinatorial `always` block must assign all variables
 * Combinatorial `always` blocks must use `*` rather than an explicit sensitivity list
 * If a `reg` starts at zero and is set to 1 by a clocked `always` block, but never set to 0, this is probably a flag somebody forgot to clear. Provide a Verilog attribute which can be attached to that wire if "sticking" is the intended behavior.
 * Use of numbered module ports (vs named) is prohibited.
+* Use of synthesis constraints in comments is prohibited.
+* (questionable, discuss): `=` assignments are prohibited in clocked `always` blocks; possibly allow in combinatorial `always` blocks
+* (questionable, discuss): Use of `define in source files is prohibited. Always use localparams for module-scoped constants; global macros must be defined via synthesizer arguments (f. ex specifying the device family being targeted).
 
 ## Errors
 
