@@ -31,6 +31,7 @@ These are blatantly illegal, generate an error for sure
 Things that we know need discussion, but don't have a set of rules yet
 
 * Rules re sign extension, truncation, etc
+* Clock domain crossing - prohibit use of a signal in another clock domain without an explicit "this is an intentional domain crossing" flag?
 
 # Linters
 
