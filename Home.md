@@ -2,17 +2,20 @@ Welcome to the open FPGA tools wiki!
 
 _Note: This project is NOT affiliated with OpenFPGA INC_.
 
-# List of sub-projects and status
+# List of sub-projects and status (alphabetical)
 
 Device/Vendor | Status | Note
 ---|---|---
-Xilinx CoolRunner-II | Most of bitstream mapping for XC2C32A done, partial place-and-route, no HDL integration | TODO: merge code from azonenberg's internal SVN
-[[Silego Greenpak 4/5|Silego GreenPak]] | Can go from HDL to bitstream for most digital functions and some analog of SLG46620V | Bitstream is publicly documented
 [[Cypress PSoC 5(LP)/4/3|Cypress PSoC]] | Not yet started | Other than the UDB routing fabric and the DSI, everything is publicly documented.
+[[Silego Greenpak 4/5|Silego GreenPak]] | Can go from HDL to bitstream for most digital functions and some analog of SLG46620V | Bitstream is publicly documented
+Xilinx CoolRunner-II | Most of bitstream mapping for XC2C32A done, partial place-and-route, no HDL integration | TODO: merge code from azonenberg's internal SVN
+Xilinx 7 series | Wishlist, no actual work done | |
 
 # Other open FPGA toolchain projects
 
 TODO: List other projects here to avoid duplicating work
+
+* IceStorm
 
 Project | Description
 ---|---
