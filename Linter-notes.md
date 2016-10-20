@@ -19,12 +19,13 @@ These are legal, but discouraged (generate a warning?)
 
 ## Errors
 
-These are blatantly illegal, generate an error for sure
+These are blatantly illegal for synthesis, generate an error for sure
 
 * Multiple `always` blocks driving one net
 * Multiple `assign` statements driving one net
 * `assign` to a variable of `reg` type
 * Use of `#` delays (outside sim code)
+* Use of Z/X in a case statement (not casex/casez)
 
 ## Clock domain crossing
 
