@@ -26,6 +26,12 @@ These are blatantly illegal, generate an error for sure
 * `assign` to a variable of `reg` type
 * Use of `#` delays (outside sim code)
 
+## TODO
+
+Things that we know need discussion, but don't have a set of rules yet
+
+* Rules re sign extension, truncation, etc
+
 # Linters
 
 This list includes both pure linters and tools which include some level of linting as one of their functions. F/OSS tools only, please.
