@@ -13,6 +13,7 @@ These are legal, but discouraged (generate a warning?)
 * (questionable, discuss:) `=` assignments are prohibited in clocked `always` blocks; possibly allow in combinatorial `always` blocks
 * All conditional paths in a combinatorial `always` block must assign all variables
 * Combinatorial `always` blocks must use `*` rather than an explicit sensitivity list
+* If a `reg` starts at zero and is set to 1 by a clocked `always` block, but never set to 0, this is probably a flag somebody forgot to clear. Provide a Verilog attribute which can be attached to that wire if "sticking" is the intended behavior.
 
 ## Errors
 
