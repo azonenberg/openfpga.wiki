@@ -49,7 +49,7 @@ This might be best done as a separate step (analysis on post-synthesis netlist)
 
 Things that we know need discussion, but don't have a set of rules yet
 
-* Rules re sign extension, truncation, etc
+* Rules re sign extension, truncation, 32-bit implied widths, etc
 
 # Linters
 
