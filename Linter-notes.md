@@ -28,6 +28,7 @@ These are blatantly illegal for synthesis, generate an error for sure
 * Multiple `assign` statements driving one net
 * `assign` to a variable of `reg` type
 * Use of `#` delays (outside sim code)
+* Setting a parameter that the module being instantiated doesn't have
 * Use of Z/X in a case statement (not casex/casez)
 
 ## Clock domain crossing
