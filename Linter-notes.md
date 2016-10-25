@@ -8,7 +8,7 @@ So far, this list is largely based on azonenberg's personal recollections of bug
 
 ## Best practices
 
-These are legal, but discouraged (generate a warning?)
+These are legal according to the LRM, but poor practice. Generate warnings.
 
 * `` `default_nettype none`` is required at the start of each HDL file, before any declarations
 * Mixing `<=` and `=` assignments in the same `always` block is prohibited
@@ -19,10 +19,11 @@ These are legal, but discouraged (generate a warning?)
 * Use of synthesis constraints in comments is prohibited.
 * (questionable, discuss): `=` assignments are prohibited in clocked `always` blocks; possibly allow in combinatorial `always` blocks
 * (questionable, discuss): Use of `define in source files is prohibited. Always use localparams for module-scoped constants; global macros must be defined via synthesizer arguments (f. ex specifying the device family being targeted).
+* Use of hierarchial name notation to refer to signals or parameters within a child module is prohibited.
 
 ## Errors
 
-These are blatantly illegal for synthesis, generate an error for sure
+These are blatantly illegal for synthesis (but possibly legal in simulation); generate an error for sure
 
 * Multiple `always` blocks driving one net
 * Multiple `assign` statements driving one net
