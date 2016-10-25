@@ -6,6 +6,8 @@ The goal is to acquire a F/OSS linter which detects all of these errors and enfo
 
 So far, this list is largely based on azonenberg's personal recollections of bugs he's found in his own code. Contributions are welcome!
 
+The tool should support an "FPGA mode" and "ASIC mode" since some rules only make sense for one target or the other.
+
 ## Best practices
 
 These are legal according to the LRM, but poor practice. Generate warnings.
@@ -20,6 +22,8 @@ These are legal according to the LRM, but poor practice. Generate warnings.
 * (questionable, discuss): `=` assignments are prohibited in clocked `always` blocks; possibly allow in combinatorial `always` blocks
 * (questionable, discuss): Use of `define in source files is prohibited. Always use localparams for module-scoped constants; global macros must be defined via synthesizer arguments (f. ex specifying the device family being targeted).
 * Use of hierarchial name notation to refer to signals or parameters within a child module is prohibited.
+* (FPGA targets only): All registers must have an "initial" value.
+* (ASIC targets only): Use of "initial" values is prohibited.
 
 ## Errors
 
