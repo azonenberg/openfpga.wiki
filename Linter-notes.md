@@ -24,6 +24,7 @@ These are legal according to the LRM, but poor practice. Generate warnings.
 * Use of hierarchial name notation to refer to signals or parameters within a child module is prohibited.
 * (FPGA targets only): All registers must have an "initial" value.
 * (ASIC targets only): Use of "initial" values is prohibited.
+* Nested ternary ?: logic is prohibited.
 
 ## Errors
 
