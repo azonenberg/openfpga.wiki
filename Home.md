@@ -21,7 +21,9 @@ Project | Description
 [arachne-pnr](https://github.com/cseed/arachne-pnr) | Place-and-route for iCE40 FPGAs
 [IceStorm](http://www.clifford.at/icestorm/) | Bitstream manipulation tools for iCE40 FPGAs
 [fpgatools](https://github.com/Wolfgang-Spraul/fpgatools) | FPGA toolchain for xc6slx9
-[fpgalivereprog](https://pikacode.com/vjp/fpgalivereprog/) | full dynamic partial live reconfiguration for xc6slx9 FPGA ([spec](https://vjordan.info/flr/), [blog](https://vjordan.info/log/fpga/category/fpga.html))
+[fpgalivereprog](https://pikacode.com/vjp/fpgalivereprog/) | full dynamic partial live reconfiguration for xc6slx9 FPGA: [spec](https://vjordan.info/flr/), [blog](https://vjordan.info/log/fpga/category/fpga.html)
+[torc](http://torc-isi.github.io/torc/) | Tools for Open Reconfigurable Computing [paper [PDF]](https://pdfs.semanticscholar.org/b3b1/7f941f8f12ef3b3f848dd527a967c99756ad.pdf) [thesis [PDF]](https://vtechworks.lib.vt.edu/bitstream/handle/10919/51836/Soni_RK_T_2013.pdf)
+[debit](https://github.com/djn3m0/debit) | *From the bitstream to the netlist*: [paper [PDF]](http://www.fabienm.eu/flf/wp-content/uploads/2014/11/Note2008.pdf)
 
 # Miscellaneous
 
