@@ -2,7 +2,7 @@
 
 The DSI blocks exist in two rows either above or below the 4x4 UDB Bank 0 and the 4x2 UDB Bank 1. UDB pairs are directly above or below their corresponding DSI blocks in the same order.
 
-[![UDB Banks and Routing](https://rawgit.com/wiki/azonenberg/openfpga/images/udb-banks-and-routing.svg)](https://rawgit.com/wiki/azonenberg/openfpga/images/udb-banks-and-routing.svg)
+[![UDB Banks and Routing](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/udb-banks-and-routing.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/udb-banks-and-routing.svg)
 
 There is connectivity across DSI's over or under different UDB Banks but not across internal UDB array routing of different UDB Banks. If you want to get two inputs from PRT1, implement an XOR gate in B1_P4, and then route the output to PRT2, you will need to route your output of B1_P4 back into the DSI to get to DSI5 and PRT2.
 
