@@ -1,6 +1,17 @@
 # Intro
 Minecraft servers are being run by [rqou](https://github.com/rqou). There are two servers planned: a heavily modded one and a vanilla one. The servers will be set up Soon(TM).
 
+# Rules
+* No griefing (breaking other people's structures)
+* No stealing
+* No cheating (e.g. using fly (without having earned it), x-ray, or duplication bugs)
+* Report security bugs in either the IRC bridge or in Minecraft itself to rqou
+* Buildings directly on spawn might get seized by eminent domain later
+* Do not build frivolous lag machines and do not chunkload excessively - server resources are finite after all
+
+# IRC bridge
+Chat is bridged to ##openfpga on Freenode.
+
 # FPGACraft 1
 This is planned to be a Minecraft 1.7.10 server with rqou's custom magi-tech modpack. This modpack was originally inspired by the DW20/FTB packs several versions ago but did not adopt the increasingly powerful mods that appeared in later DW20/FTB packs.
 
