@@ -56,14 +56,35 @@ This is a Minecraft 1.7.10 server with rqou's custom magi-tech modpack. This mod
 
 ## Tweaks
 * MFR biofuel is disabled due to it being excessively cheap to obtain
-* OpenBlocks is only enabled for decorative items and crayons. Most items are disabled.
+* OpenBlocks is only enabled for decorative items and crayons. Most items are disabled (notably tanks and liquid XP). Only the following are available:
+    * Big Button
+    * Building Guide (and Enhanced)
+    * Flag
+    * Grave
+    * Healer
+    * imaginary (crayon/pencil)
+    * Item Dropper
+    * Jaded Ladder
+    * Path
+    * Rope Ladder
+    * Trophy
+    * Pedometer
+    * glasses (for the crayon/pencil blocks)
 * Ores come mostly from Thermal Expansion
 
 ## A crash course in modded Minecraft
-The first thing to know is that there are more ores available in modded Minecraft. The standard additional ores are: copper, tin, lead, and silver. There are also various other new gems and such. Metal ores can be doubled into two ingots using machines from various technology mods. NEI will be very helpful in explaining how to craft things. The Nether is much more dangerous - be prepared. There's a ton of new liquids in addition to water and lava. The "core" energy source for technology mods is RF - Redstone Flux. Modded Minecraft has leaky abstractions. The most notable is the "ore dictionary," a map of items from different mods that are considered "identical." Do not be alarmed when mod A produces an ingot different from mod B - they should (almost always) be interchangeable.
+The first thing to know is that there are more ores available in modded Minecraft. The standard additional ores are: copper, tin, lead, and silver. There are also various other new gems and such. Metal ores can be doubled into two ingots using machines from various technology mods. NEI will be very helpful in explaining how to craft things. The Nether is much more dangerous - be prepared. There's a ton of new liquids in addition to water and lava. The "core" energy source for technology mods is RF - Redstone Flux. Modded Minecraft has leaky abstractions. The most notable is the "ore dictionary," a map of items from different mods that are considered "identical." Do not be alarmed when mod A produces an ingot different from mod B - they should (almost always) be interchangeable. OpenBlocks graves will hold your items after death.
 
 ## Installing the modpack
-TODO
+1. Ping rqou for whitelisting and for the modpack download link
+2. Launch the Minecraft launcher and create a profile for version 1.7.10. Play it at least once to download the necessary files.
+3. Run the Minecraft Forge installer with `java -jar _forge/forge-1.7.10-10.13.4.1614-1.7.10-installer.jar` and select "Install client."
+4. VERY STRONGLY RECOMMENDED: Open the Minecraft launcher again and find the Forge profile that was created. Change its "Game Directory" to something else.
+5. Change the JVM arguments to allocate at least 2GB of RAM using "-Xmx2G"
+6. Launch the new profile and make sure it launches.
+7. Dump the "config/" "mods/" and "scripts/" directories from the pack into the game directory for the new profile.
+8. Launch the profile again. This will take a very long time.
+9. You should now be able to connect.
 
 # FPGACraft 2
 xn--h9h.thatss.a.very.nice.fpga.youve.got.there.xn--xi7a.xn--j6w193g (AKA ⛏.thatss.a.very.nice.fpga.youve.got.there.龘.香港)
