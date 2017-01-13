@@ -85,6 +85,7 @@ The first thing to know is that there are more ores available in modded Minecraf
 7. Dump the "config/" "mods/" and "scripts/" directories from the pack into the game directory for the new profile.
 8. Launch the profile again. This will take a very long time.
 9. You should now be able to connect.
+10. Fix your hotkey conflicts! Note that NEI has hotkeys that are _not_ visible in the normal "Controls" menu
 
 # FPGACraft 2
 xn--h9h.thatss.a.very.nice.fpga.youve.got.there.xn--xi7a.xn--j6w193g (AKA ⛏.thatss.a.very.nice.fpga.youve.got.there.龘.香港)
