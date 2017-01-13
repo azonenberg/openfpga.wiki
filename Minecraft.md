@@ -10,7 +10,7 @@ Minecraft servers are being run by [rqou](https://github.com/rqou). There are tw
 * Do not build frivolous lag machines and do not chunkload excessively - server resources are finite after all
 
 # IRC bridge
-Chat is bridged to ##openfpga on Freenode.
+Chat is bridged to ##openfpga on Freenode. All IRC messages are sent to Minecraft, but only messages prefixed with "!" are sent from Minecraft to IRC.
 
 # FPGACraft 1
 xn--s88h.thatss.a.very.nice.fpga.youve.got.there.xn--xi7a.xn--j6w193g (AKA 🛠.thatss.a.very.nice.fpga.youve.got.there.龘.香港)
