@@ -13,7 +13,9 @@ Minecraft servers are being run by [rqou](https://github.com/rqou). There are tw
 Chat is bridged to ##openfpga on Freenode.
 
 # FPGACraft 1
-This is planned to be a Minecraft 1.7.10 server with rqou's custom magi-tech modpack. This modpack was originally inspired by the DW20/FTB packs several versions ago but did not adopt the increasingly powerful mods that appeared in later DW20/FTB packs.
+xn--s88h.thatss.a.very.nice.fpga.youve.got.there.xn--xi7a.xn--j6w193g (AKA 🛠.thatss.a.very.nice.fpga.youve.got.there.龘.香港)
+
+This is a Minecraft 1.7.10 server with rqou's custom magi-tech modpack. This modpack was originally inspired by the DW20/FTB packs several versions ago but did not adopt the increasingly powerful mods that appeared in later DW20/FTB packs.
 
 ## Major mods list
 * BiblioCraft - decorative blocks
@@ -64,4 +66,6 @@ The first thing to know is that there are more ores available in modded Minecraf
 TODO
 
 # FPGACraft 2
-This is planned to be a latest vanilla server (currently 1.11.2).
+xn--h9h.thatss.a.very.nice.fpga.youve.got.there.xn--xi7a.xn--j6w193g (AKA ⛏.thatss.a.very.nice.fpga.youve.got.there.龘.香港)
+
+This is a latest vanilla server (currently 1.11.2).
