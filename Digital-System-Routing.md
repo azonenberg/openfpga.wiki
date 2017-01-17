@@ -57,4 +57,6 @@ In `B1_P4`, U0 is the bottom UDB and U1 is the top UDB. Use the pattern in [the 
 
 ###Horizontal Segment (HS)
 
+[![hseg wire to HS bit and byte mapping](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/hs-regs.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/hs-regs.svg)
+
 ###Vertical Segment (VS)
