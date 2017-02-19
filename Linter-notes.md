@@ -36,6 +36,7 @@ These are blatantly illegal for synthesis (but possibly legal in simulation); ge
 * Use of `#` delays (outside sim code)
 * Setting a parameter that the module being instantiated doesn't have
 * Use of Z/X in a case statement (not casex/casez)
+* Conditionals that can never be true due to width mismatch (e.g. checking a reg[3:0] against 31)
 
 ## Clock domain crossing
 
