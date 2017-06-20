@@ -1,4 +1,4 @@
-##Reading and Writing PSoC registers from the KitProg
+## Reading and Writing PSoC registers from the KitProg
 
 UDB array and routing configurations can be implemented on the PSoC over the KitProg SWD debugger/programmer without involving the ARM core:
 
@@ -25,7 +25,7 @@ UDB array and routing configurations can be implemented on the PSoC over the Kit
 >             Write 32-bit word(s) to target memory
 
 
-##flashing an image
+## flashing an image
 
     halt; psoc5lp mass_erase 0; flash write_bank 0 demo.bin 0x0; kitprog reset_target
 
