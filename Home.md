@@ -11,6 +11,8 @@ Device/Vendor | Status | Note
 Xilinx CoolRunner-II | Most of bitstream mapping for XC2C32A done, partial place-and-route, no HDL integration | TODO: merge code from azonenberg's internal SVN
 Xilinx 7 series | Wishlist, no actual work done | |
 
+TODO: literature survey link
+
 # Other open FPGA toolchain projects
 
 TODO: List other projects here to avoid duplicating work
