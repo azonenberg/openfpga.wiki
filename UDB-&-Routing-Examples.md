@@ -61,3 +61,43 @@ psoc5lp.cpu mwb 0x40005129 0x00 1    ;# PRT2_CTL
 psoc5lp.cpu mwb 0x40015003 0x02 1    ;# BCTL0_BANK_CTL
 psoc5lp.cpu mwb 0x40015013 0x02 1    ;# BCTL1_BANK_CTL
 ```
+
+## sample config #1: route from portpin 6.2 to portpin 2.1 (blue led) through two DSI tiles
+
+This sample makes use of HC, HS, HV, in addition to DSI PI because it spans two DSI tiles.
+
+```
+;# light up the blue led on portpin 2.1 when 3.3v is applied to portpin 6.2
+;# route: DSI4_DSIINP -> DSI4_HC -> DSI5_HS ->  DSI5_HV_L -> DSI5_HC and back out through DSI5_DSIOUTT to the blue led
+psoc5lp.cpu mwb 0x40005110 0x00 96   ;# PRT1-PRT6
+psoc5lp.cpu mwb 0x400051C0 0x00 16   ;# PRT12_DR
+psoc5lp.cpu mwb 0x400051F0 0x00 16   ;# PRT15_DR
+psoc5lp.cpu mwb 0x40010000 0x00 4096 ;# UDB Bank 0
+psoc5lp.cpu mwb 0x40011400 0x00 2048 ;# UDB Bank 1
+psoc5lp.cpu mwb 0x40014000 0x00 2560 ;# DSI0
+psoc5lp.cpu mwb 0x40014C00 0x00 512  ;# DSI12
+psoc5lp.cpu mwb 0x40015000 0x00 32   ;# MDCLK_EN
+psoc5lp.cpu mwb 0x40005210 0x02 1    ;# PRT2_OUT_SEL0
+psoc5lp.cpu mwb 0x40005211 0x02 1    ;# PRT2_OUT_SEL1
+psoc5lp.cpu mwb 0x400144C2 0x08 1    ;# DSI4_DSIINP0
+psoc5lp.cpu mwb 0x40014408 0x01 1    ;# DSI4_HC8
+psoc5lp.cpu mwb 0x40014598 0x01 1    ;# DSI5_HS
+psoc5lp.cpu mwb 0x40014584 0x01 1    ;# DSI5_HV_L4
+psoc5lp.cpu mwb 0x40014564 0x01 1    ;# DSI5_HC100
+psoc5lp.cpu mwb 0x400145D6 0x04 1    ;# DSI5_DSIOUTT1
+psoc5lp.cpu mwb 0x40005162 0x00 1    ;# PRT6_DM0
+psoc5lp.cpu mwb 0x40005163 0x04 1    ;# PRT6_DM0
+psoc5lp.cpu mwb 0x40005164 0x04 1    ;# PRT6_DM0
+psoc5lp.cpu mwb 0x40005123 0x00 1    ;# PRT2_DM1
+psoc5lp.cpu mwb 0x40005123 0x02 1    ;# PRT2_DM1
+psoc5lp.cpu mwb 0x40005124 0x02 1    ;# PRT2_DM2
+psoc5lp.cpu mwb 0x40005125 0x00 1    ;# PRT2_SLW
+psoc5lp.cpu mwb 0x40005126 0x02 1    ;# PRT2_BYP
+psoc5lp.cpu mwb 0x40005127 0x00 1    ;# PRT2_BIE
+psoc5lp.cpu mwb 0x40005128 0x00 1    ;# PRT2_INP_DIS
+psoc5lp.cpu mwb 0x40005129 0x00 1    ;# PRT2_CTL
+psoc5lp.cpu mwb 0x40015003 0x02 1    ;# BCTL0_BANK_CTL
+psoc5lp.cpu mwb 0x40015013 0x02 1    ;# BCTL1_BANK_CTL
+
+psoc5lp.cpu mwb 0x40005034 0x0D 1    ;# light it up!
+```
