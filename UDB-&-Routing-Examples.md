@@ -2,9 +2,9 @@
 
 UDB array and routing configurations can be implemented on the PSoC over the KitProg SWD debugger/programmer without involving the ARM core:
 
-1. Get kitprog and kitprog flash erasing support in your openocd tree (psoc5lp support is already there: http://openocd.zylin.com/3410): `git clone http://openocd.zylin.com/openocd; cd openocd; git pull http://openocd.zylin.com/openocd refs/changes/21/3221/13; git pull --rebase http://openocd.zylin.com/openocd refs/changes/32/3432/18`
+1. Get PSoC 5LP flash support in your OpenOCD tree: `git clone http://repo.or.cz/openocd.git && cd openocd && git fetch http://openocd.zylin.com/openocd refs/changes/32/3432/20 && git cherry-pick FETCH_HEAD`
 2. Build & install.
-3. `sudo openocd -c "interface kitprog; kitprog_init_acquire_psoc" -f target/psoc5lp.cfg -c "telnet_port 4444"`
+3. `sudo openocd -f interface/kitprog.cfg -c kitprog_init_acquire_psoc -f target/psoc5lp.cfg -c "telnet_port 4444"`
 4. Erase the entire PSoC 5LP flash. The register values won't stick otherwise.
 5. `telnet localhost 4444`
 6. It should now be possible to read and write registers on the PSoC, but **don't** `halt` the PSoC. Some registers won't stick if you do.
@@ -27,7 +27,7 @@ UDB array and routing configurations can be implemented on the PSoC over the Kit
 
 ## flashing an image
 
-    halt; psoc5lp mass_erase 0; flash write_bank 0 demo.bin 0x0; kitprog reset_target
+    reset init; psoc5lp mass_erase 0; flash write_bank 0 demo.bin 0x0; reset
 
 The repository https://github.com/kiml/PSOC_compiler contains some examples that will run on the PSoC 5LP from the ARM as well as a way to include startup config.
 
