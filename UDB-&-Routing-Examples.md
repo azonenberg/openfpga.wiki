@@ -62,12 +62,12 @@ psoc5lp.cpu mwb 0x40015003 0x02 1    ;# BCTL0_BANK_CTL
 psoc5lp.cpu mwb 0x40015013 0x02 1    ;# BCTL1_BANK_CTL
 ```
 
-## sample config #1: route from portpin 6.2 to portpin 2.1 (blue led) through two DSI tiles
+## sample config #1: route from portpin 6.4 to portpin 2.1 (blue led) through two DSI tiles
 
 This sample makes use of HC, HS, HV, in addition to DSI PI because it spans two DSI tiles.
 
 ```
-;# light up the blue led on portpin 2.1 when 3.3v is applied to portpin 6.2
+;# light up the blue led on portpin 2.1 when 3.3v is applied to portpin 6.4
 ;# route: DSI4_DSIINP -> DSI4_HC -> DSI5_HS ->  DSI5_HV_L -> DSI5_HC and back out through DSI5_DSIOUTT to the blue led
 psoc5lp.cpu mwb 0x40005110 0x00 96   ;# PRT1-PRT6
 psoc5lp.cpu mwb 0x400051C0 0x00 16   ;# PRT12_DR
@@ -86,9 +86,9 @@ psoc5lp.cpu mwb 0x40014584 0x01 1    ;# DSI5_HV_L4
 psoc5lp.cpu mwb 0x40014564 0x01 1    ;# DSI5_HC100
 psoc5lp.cpu mwb 0x400145D6 0x04 1    ;# DSI5_DSIOUTT1
 psoc5lp.cpu mwb 0x40005162 0x00 1    ;# PRT6_DM0
-psoc5lp.cpu mwb 0x40005163 0x04 1    ;# PRT6_DM0
-psoc5lp.cpu mwb 0x40005164 0x04 1    ;# PRT6_DM0
-psoc5lp.cpu mwb 0x40005123 0x00 1    ;# PRT2_DM1
+psoc5lp.cpu mwb 0x40005163 0x04 1    ;# PRT6_DM1
+psoc5lp.cpu mwb 0x40005164 0x04 1    ;# PRT6_DM2
+psoc5lp.cpu mwb 0x40005122 0x00 1    ;# PRT2_DM0
 psoc5lp.cpu mwb 0x40005123 0x02 1    ;# PRT2_DM1
 psoc5lp.cpu mwb 0x40005124 0x02 1    ;# PRT2_DM2
 psoc5lp.cpu mwb 0x40005125 0x00 1    ;# PRT2_SLW
