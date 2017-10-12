@@ -78,10 +78,7 @@ psoc5lp.cpu mwb 0x40015000 0x00 32   ;# MDCLK_EN
 psoc5lp.cpu mwb 0x40005210 0x02 1    ;# PRT2_OUT_SEL0
 psoc5lp.cpu mwb 0x40005211 0x02 1    ;# PRT2_OUT_SEL1
 psoc5lp.cpu mwb 0x400144C2 0x08 1    ;# DSI4_DSIINP1
-psoc5lp.cpu mwb 0x40014408 0x01 1    ;# DSI4_HC8
 psoc5lp.cpu mwb 0x40014598 0x01 1    ;# DSI5_HS8
-psoc5lp.cpu mwb 0x40014584 0x01 1    ;# DSI5_HV_L4
-psoc5lp.cpu mwb 0x40014564 0x01 1    ;# DSI5_HC100
 psoc5lp.cpu mwb 0x400145D6 0x04 1    ;# DSI5_DSIOUTT1
 psoc5lp.cpu mwb 0x40005162 0x00 1    ;# PRT6_DM0
 psoc5lp.cpu mwb 0x40005163 0x04 1    ;# PRT6_DM1
