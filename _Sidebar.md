@@ -7,7 +7,7 @@
     * [[Digital System Routing]]
       * [Digital System Layout](https://github.com/azonenberg/openfpga/wiki/Digital-System-Routing#digital-system-layout)
       * [Routing Tiles](https://github.com/azonenberg/openfpga/wiki/Digital-System-Routing#routing-tiles)
-    * [[UDB & Routing Examples]]
+    * [[UDB and Routing Examples]]
   * [[Patents|PSoC Patents]]
     * [[US8026739|Patent US8026739]]
 * [[Silego GreenPak]]
