@@ -4,7 +4,7 @@ Research for a future open source place-and-route (and pack) tool.
 Packing is the process of mapping LUTs and flip flops into FPGA blocks (either LEs or PLBs).
 
 * [Cluster-Based Architecture, Timing-Driven Packing and Timing-Driven Placement for FPGAs](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.152.2994&rep=rep1&type=pdf)
-    * Thesis on timing-driven (as opposed to connection-driven) packing algorithms. Provides a good overview of the field. Also the only paper so far that answers "why the hell are we packing anyway?", which is basically "because it runs faster". Treating LUTs and FFs as independent tile types with very specific routing constraints would probably result in better solutions but would take a lot longer.
+    * Thesis on timing-driven (as opposed to connection-driven) packing algorithms. Provides a good overview of the field. Also the only paper so far that answers "why the hell are we packing anyway?", which is basically "because it runs faster". Treating LUTs and FFs as independent tile types with very specific routing constraints would probably result in better solutions but would take a lot longer. **update 12/5/2017 - packing to coarser blocks also allows the placer to be more technology-independent. Chip-specific knowledge is sequestered to the packer and router, allowing the placement engine to be generic.**
     * TL;DR find the critical path, start with the critical path, add more nodes based on "critical-ness", re-calculate critical path occasionally
     * Seems like timing driven algorithms usually include a weighting between time and space which is useful
 * [Routability Driven Packing](https://pdfs.semanticscholar.org/49ba/ae3df8b9684e8a2b875a40c8c100e23b6f63.pdf)
