@@ -12,6 +12,7 @@ The tool should support an "FPGA mode" and "ASIC mode" since some rules only mak
 
 These are legal according to the LRM, but poor practice. Generate warnings.
 
+* ``timescale is required at the start of each HDL file, before any declarations
 * `` `default_nettype none`` is required at the start of each HDL file, before any declarations
 * Mixing `<=` and `=` assignments in the same `always` block is prohibited
 * All conditional paths in a combinatorial `always` block must assign all variables
