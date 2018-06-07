@@ -32,3 +32,4 @@ Project | Description
 # Miscellaneous
 
 [[Linter notes]]
+[[Programmable logic devices quick reference]]
