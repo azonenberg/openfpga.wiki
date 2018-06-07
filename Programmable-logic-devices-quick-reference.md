@@ -53,3 +53,25 @@ EPC5 | | | | | |
 # Atmel
 
 # Actel/MicroSemi
+
+# Gowin
+
+Chinese FPGA manufacturer.
+
+# Achronix
+
+eFPGA manufacturer.
+
+# Aeroflex
+
+Rad-hard FPGAs.
+
+# QuickLogic
+
+# Flex Logix
+
+eFPGAs.
+
+# Menta
+
+eFPGAs.
