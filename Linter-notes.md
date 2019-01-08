@@ -16,6 +16,7 @@ These are legal according to the LRM, but poor practice. Generate warnings.
 * `` `default_nettype none`` is required at the start of each HDL file, before any declarations
 * Mixing `<=` and `=` assignments in the same `always` block is prohibited
 * All conditional paths in a combinatorial `always` block must assign all variables
+  Yosys can check this: ```select -assert-none t:$dlatch```
 * Combinatorial `always` blocks must use `*` rather than an explicit sensitivity list
 * If a `reg` starts at zero and is set to 1 by a clocked `always` block, but never set to 0, this is probably a flag somebody forgot to clear. Provide a Verilog attribute which can be attached to that wire if "sticking" is the intended behavior.
 * Use of numbered module ports (vs named) is prohibited.
