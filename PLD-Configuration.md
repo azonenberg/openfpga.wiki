@@ -1,6 +1,6 @@
 ## PLD Structure
 
-[![PLD 12C4 Structure](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/PLD-12C4-Structure.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/PLD-12C4-Structure.svg)
+[![PLD 12C4 Structure](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/PLD-12C4-Structure.svg)](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/PLD-12C4-Structure.svg)
 
 Source: [PSoC 5LP Architecture TRM: Figure 21-2. PLD 12C4 Structure](http://www.cypress.com/file/123561/download#page=177)
 
@@ -41,7 +41,7 @@ The macrocell registers (0x38 through 0x3F) are named in the style `PLDx_MC_y`, 
 
 #### Macrocell Architecture
 
-[![Macrocell Architecture](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/Macrocell-Architecture.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/Macrocell-Architecture.svg)
+[![Macrocell Architecture](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/Macrocell-Architecture.svg)](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/Macrocell-Architecture.svg)
 
 Source: [PSoC 5LP Architecture TRM: Figure 21-3. Macrocell Architecture](http://www.cypress.com/file/123561/download#page=178)
 
