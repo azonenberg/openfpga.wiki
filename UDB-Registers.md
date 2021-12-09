@@ -1,10 +1,10 @@
 ## UDB Register Mapping
 
-[![UDB Register Mapping](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)
+[![UDB Register Mapping](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/UDB-Register-Mapping.svg)
 
 Source: [PSoC 5LP Architecture TRM: Figure 22-5. UDB Register Mapping](http://www.cypress.com/file/123561/download#page=222&zoom=auto,-336,424)
 
-[![UDB Array Base Addresses](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Array-Base-Addresses.svg)](https://cdn.rawgit.com/wiki/azonenberg/openfpga/images/UDB-Array-Base-Addresses.svg)
+[![UDB Array Base Addresses](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/UDB-Array-Base-Addresses.svg)](https://raw.githubusercontent.com/wiki/azonenberg/openfpga/images/UDB-Array-Base-Addresses.svg)
 
 Source: [PSoC 5LP Architecture TRM: Figure 22-6. UDB Array Base Addresses](http://www.cypress.com/file/123561/download#page=223)
 
